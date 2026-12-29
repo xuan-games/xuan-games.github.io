@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../art/scene.css">
-<meta name="theme-color" content="#141a42">
+<meta name="theme-color" content="#2c4c58">
 <meta property="og:image" content="https://xuan-games.github.io/art/cover.jpg">
 <style>
 :root{color-scheme:light;--ink:#4a2c2a;--mute:#8a6a62;--red:#e0453a;--cream:#fff8ec;--green:#06a94d;--gold:#f6b93b}
@@ -41,25 +41,28 @@ section{display:none}section.v{display:block}
 @keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){.lan,#dot{animation-duration:0s}}
 /* 雪夜小店風格 */
-:root{color-scheme:dark;--ink:#fdf3e1;--mute:#bfc0e2;--gold:#ffc46b}
-body,body.on{background:#141a42}
+:root{color-scheme:light;--ink:#3c3442;--mute:#6a5d6c;--gold:#8a4a10}
+body,body.on{background:#2c4c58}
 .on main{display:block}main{position:relative;padding:0 16px 40px;margin:-6% auto 0}
 .sc,.bk{display:none}.on .sc,.on .bk{display:block}@media(max-width:999px){.on .sc{max-width:520px}}@media(min-width:520px){main{margin-top:-34px}}@media(min-width:1000px){.on main{max-width:none;min-height:100vh;margin:0 0 0 var(--sw);padding:32px max(32px,calc((100vw - var(--sw) - 420px)/2));display:grid;align-content:center}}
-.card{background:linear-gradient(165deg,#343c7af2,#20275af2);border:1px solid #ffc46b55;border-radius:20px;box-shadow:0 18px 46px #070a22aa,inset 0 1px #ffffff26}
+.card{background:linear-gradient(165deg,#eaf4f3,#fbf8f3 45%,#ece6f7);border:1px solid #8c7466;border-radius:18px;box-shadow:0 18px 46px #17303a99,inset 0 0 0 4px #b39a88,inset 0 0 0 5px #fff}
 h1{font:900 24px/1.4 "Noto Serif TC","Songti TC",serif}
 button,.btn{border:0;border-radius:99px;box-shadow:0 6px 18px #070a2266;font-weight:700}button:active,.btn:active{transform:scale(.98);box-shadow:none}
 #go,a.btn{background:#06a94d;color:#fff}#nb,#retry{background:linear-gradient(#ffdc97,#ffb655);color:#46200b}
-.w{background:#141a4299;color:var(--gold);box-shadow:inset 0 0 0 1px #ffc46b80}
+.w{background:#fff;color:#2f5a67;box-shadow:inset 0 0 0 1.5px #6e97a0}
 .lk{background:none;box-shadow:none;color:var(--mute)}
-input{background:#12173c;color:var(--ink);border:1px solid #8d92d699;border-radius:12px}input::placeholder{color:#9296c4}
-.tip{background:#ffc46b1f;border:1px solid #ffc46b40;font-weight:400}.tip b{color:var(--gold)}.msg{color:#ffb09a}
-#dot{border-color:#ffc46b33;border-top-color:var(--gold)}
+input{background:#fff;color:var(--ink);border:1px solid #6e97a0;border-radius:12px}input::placeholder{color:#7d7280}
+.tip{background:#fff3d2;border:1px solid #e2c27e;font-weight:400}.tip b{color:var(--gold)}.msg{color:#b3261c}
+#dot{border-color:#ffffff55;border-top-color:#ffd78a}
+.ttl{position:absolute;left:0;right:0;top:7.2%;z-index:2;text-align:center;font-family:"Noto Serif TC","Songti TC",serif;color:#fffdf6;text-shadow:0 0 .12em #21424ecc,0 .03em .35em #21424ecc,0 0 1em #2b4f5b}
+.ttl b{display:block;font-weight:600;letter-spacing:.32em;text-indent:.32em;font-size:calc(var(--tw,100vw)*.036);color:#ffe9b8}.ttl span{display:block;font-weight:900;letter-spacing:.02em;font-size:calc(var(--tw,100vw)*.107);line-height:1.3}
+.sc{--tw:min(100vw,520px)}@media(min-width:1000px){.sc{--tw:var(--sw)}}
 </style>
 </head>
 <body>
 <div id="dot" role="status" aria-label="讀取中"></div>
 <div class="bk" aria-hidden="true"></div>
-<div class="sc" aria-hidden="true"><img class="bg" src="../art/scene.webp" alt="" width="800" height="1000"><img class="tr" src="../art/train.webp" alt="" width="270" height="330"></div>
+<div class="sc" aria-hidden="true"><img class="bg" src="../art/scene.webp" alt="" width="800" height="1000"><img class="tr" src="../art/train.webp" alt="" width="270" height="330"><div class="ttl"><b>揪團大作戰</b><span>社群賣場</span></div></div>
 <main>
 <div class="card">
 <section id="login"><h1>社群成員專屬</h1><p class="c">第一次用 LINE 登入一下，<br>之後點連結就直接進去。</p><p class="msg c" id="lm"></p><button id="go">用 LINE 登入</button><p class="s c" style="margin:0">只會看到你的 LINE 名稱和頭貼</p></section>
