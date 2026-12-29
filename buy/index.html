@@ -27,7 +27,7 @@ a.c:hover{border-color:#ffc46b99;box-shadow:0 12px 30px #0a0d2a88,0 0 26px #ffb3
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:12px}
 .i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:900;color:#5b1d10;background:radial-gradient(circle at 50% 42%,#fff0c4,#ffc163 48%,#ee7f3d 88%);box-shadow:0 0 20px #ff9d4a66}
 .i.off{color:#d9daf5;background:radial-gradient(circle at 50% 40%,#6a70b4,#444a8c);box-shadow:none}
-h3{font-size:19px;font-weight:900;line-height:1.35;margin:0;overflow-wrap:anywhere}.d{display:block;font-size:14.5px;line-height:1.5;color:var(--mute)}.d b{color:var(--amber);font-weight:600}
+h3{font-size:19px;font-weight:900;line-height:1.35;margin:0;overflow-wrap:anywhere}.d{display:block;font-size:14.5px;line-height:1.5;color:var(--mute)}.d b{color:var(--amber);font-weight:600;white-space:nowrap}
 .go{font-weight:700;font-size:15px;color:#46200b;background:linear-gradient(#ffdc97,#ffb655);border-radius:99px;padding:8px 14px;white-space:nowrap;box-shadow:0 2px 12px #ff9d4a40}
 .go.k{color:var(--amber);background:#141a4299;box-shadow:inset 0 0 0 1px #ffc46b80}.go.k svg{width:12px;height:14px;margin-right:5px;vertical-align:-1.5px}.go.n{background:none;box-shadow:none;color:var(--mute);padding:0;font-weight:400;font-size:14px}
 ul{list-style:none;margin:0;padding:4px 18px;border-radius:16px;background:#1b2152b3;border:1px solid #8d92d633}
@@ -65,11 +65,11 @@ function tag(o,go){var g=el('span','go'+(go?(o.l?' k':''):' n'),go?(o.l?'進去'
 function sec(t,L,note){if(!L.length)return;X.append(el('h2',0,t));var g=el('div','g');L.forEach(function(o){g.append(card(o))});X.append(g);if(note)X.append(el('p','note',note))}
 function start(o){return o.s&&!o.p?new Date(o.s+'T'+(o.a||'00:00')+':00+08:00').getTime():0}
 function draw(){
- if(!D)return;var now=Date.now(),L=D.filter(function(o){return !o.e||at(o.e,o.t)>now}),st=start;
+ if(!D)return;var now=Date.now(),L=D.filter(function(o){return o.k!=='隱藏'&&(!o.e||at(o.e,o.t)>now)}),st=start;
  var on=L.filter(function(o){return st(o)<=now}),by=function(a,b){return (at(a.e,a.t)||9e15)-(at(b.e,b.t)||9e15)};
  X.textContent='';
  var T=on.filter(function(o){return o.k!=='好賣家'}).sort(by),lock=function(l){return l.some(function(o){return o.l&&o.h})?'有鎖頭的是社群成員專屬，第一次用 LINE 登入確認，之後直接進去。':''};
- sec('正在開團',T,lock(T));var H=on.filter(function(o){return o.k==='好賣家'});sec('好賣家賣場',H,lock(H));
+ sec('正在開團',T,lock(T));var H=on.filter(function(o){return o.k==='好賣家'});sec('好賣家',H,lock(H));
  var N=L.filter(function(o){return st(o)>now}).sort(function(a,b){return st(a)-st(b)}).slice(0,10);
  if(N.length){X.append(el('h2',0,'即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');var m=el('span');m.append(el('b',0,o.n));if(o.d)m.append(el('small',0,o.d));l.append(m,el('time',0,o.s===o.e?md(o.s)+' 一天':md(o.s)+(o.a?' '+o.a:'')+' 起'));u.append(l)});X.append(u)}
  if(!T.length&&!H.length&&!N.length)X.append(el('p','note','目前沒有開團，之後再來看看。'))}
