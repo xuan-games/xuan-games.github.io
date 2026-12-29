@@ -91,6 +91,7 @@ if(code||q.get('error')){
  var want=S.g('st');S.s('st','');
  if(!code||(want&&want!==st)){show('login');$('lm').textContent='登入沒有完成，請再按一次';return}
  run({op:'login',code:code});return}
+if(q.get('new')){S.s('t','');S.s('u_'+to,'');tok='';history.replaceState(null,'',to==='all'?'./':'./?to='+to)}
 var u=S.g('u_'+to).split('|');
 if(tok&&u[1]&&Date.now()-u[0]<432e5)return jump(u[1]);
 if(!tok)return show('login');
