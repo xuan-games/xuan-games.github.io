@@ -9,6 +9,8 @@
  "bellebaby": {
   "p": "bellebaby.webp",
   "w": [
+   "bellebaby-n1.webp",
+   "bellebaby-n2.webp",
    "bellebaby-1.webp",
    "bellebaby-2.webp"
   ]
@@ -16,17 +18,15 @@
  "toby": {
   "p": "toby.webp",
   "w": [
-   "toby-1.webp",
-   "toby-2.webp",
-   "toby-3.webp"
+   "toby-n1.webp",
+   "toby-n2.webp"
   ]
  },
  "chengjia": {
   "p": "chengjia.webp",
   "w": [
-   "chengjia-1.webp",
-   "chengjia-2.webp",
-   "chengjia-3.webp"
+   "chengjia-n1.webp",
+   "chengjia-n2.webp"
   ]
  },
  "quanji": {
@@ -35,6 +35,13 @@
    "quanji-1.webp",
    "quanji-2.webp",
    "quanji-3.webp"
+  ]
+ },
+ "fishvilla": {
+  "p": "fishvilla.webp",
+  "w": [
+   "fishvilla-n1.webp",
+   "fishvilla-n2.webp"
   ]
  }
 }

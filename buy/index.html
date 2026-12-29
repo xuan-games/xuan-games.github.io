@@ -7,8 +7,8 @@
 <meta property="og:title" content="揪團大作戰｜現在開什麼團">
 <meta property="og:description" content="所有團購、賣場、小遊戲，一個入口全都有">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../art/scene.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../art/scene.css?v=2">
 <meta name="theme-color" content="#2c4c58">
 <meta property="og:image" content="https://xuan-games.github.io/art/cover.jpg">
 <style>
@@ -118,18 +118,21 @@ h2{color:#fffaf0;text-shadow:0 1px 10px #17303a,0 0 22px #ffd78a80}.note,.ft a{c
 /* 小店夥伴：首頁站在月台；清單裡站在最下面的雪堆，不蓋住卡片 */
 .pal{position:fixed;z-index:4;left:14px;bottom:calc(max(34px,env(safe-area-inset-bottom) + 22px) + 92px);display:flex;align-items:flex-end;gap:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .4s;transform-origin:20% 100%}
 .pal.off{transform:translateY(30px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .4s,opacity .4s,visibility 0s .4s}
-.pal button{flex:none;padding:0;border:0;background:none;cursor:pointer}.pal img{display:block;height:min(24vh,190px);width:auto;filter:drop-shadow(0 6px 8px #17303a80) drop-shadow(0 0 10px #ffe3a880)}
+.pal button{flex:none;padding:0;border:0;background:none;cursor:pointer}.pal img{display:block;height:min(24vh,190px);width:auto;filter:saturate(.82) brightness(.95) sepia(.08)}
+.pal button::before{content:"";position:absolute;z-index:-1;left:-6%;right:-14%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,#1f3540b3,#1f354000)}
 .pal .wv{animation:wv .7s ease-in-out 2}@keyframes wv{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg) translateY(-5px)}70%{transform:rotate(5deg) translateY(-2px)}}.pal button img{transform-origin:50% 100%}
-.say{position:relative;align-self:flex-start;max-width:min(56vw,250px);margin:0 0 0 4px;padding:10px 14px;border-radius:16px 16px 16px 4px;color:var(--ink2);background:#fffdf8f2;box-shadow:0 4px 16px #17303a66,inset 0 0 0 1.5px #cfc6e6;font-size:15.5px;line-height:1.5}
-.say b{display:block;font-size:13.5px;color:#2f6674;font-weight:700}
+/* 角色對話：小小的字，浮在說話的人旁邊。座標用場景比例算 */
+.say{--f:"LXGW WenKai TC","Kaiti TC","BiauKai","Noto Serif TC",serif;position:fixed;z-index:4;margin:0;pointer-events:none;width:max-content;max-width:9.4em;text-align:center;text-wrap:balance;font:700 15px/1.45 var(--f);letter-spacing:.03em;color:#fffdf6;text-shadow:0 0 2px #17303a,0 0 4px #17303a,0 0 7px #17303a,0 1px 12px #17303a;transform:translate(-50%,-100%);transition:opacity .6s}.say.hush{opacity:0}
+.say{left:clamp(4.9em,calc(var(--l) + var(--w)*var(--x)),calc(100vw - 4.9em));top:calc(var(--t) + var(--w)*1.25*var(--y))}
+.sc .mo.tk{animation:tk .55s ease-in-out 2;transform-origin:50% 100%}@keyframes tk{50%{transform:translateY(-1.1%) rotate(.5deg)}}
+:root{--t:0px}.sc .m1,.sc .m2{margin-left:-6%}
 @media(max-width:999px){
 main{padding-bottom:150px}
-.ledge{position:fixed;z-index:3;left:-10px;right:-10px;bottom:0;height:calc(78px + env(safe-area-inset-bottom));background:linear-gradient(#f4f3fd,#c9d5e6);border-radius:46% 54% 0 0/22px 18px 0 0;box-shadow:0 -6px 20px #17303a66;transform:translateY(110%);transition:transform .5s}
 
 
 
 }
-@media(min-width:1000px){.pal{left:calc(var(--sw)*.05);bottom:3vh}.pal img{height:calc(var(--sh)*.3)}.say{max-width:calc(var(--sw)*.42);margin-bottom:0}.ledge{display:none}}
+@media(min-width:1000px){:root{--w:var(--sw);--l:0px;--t:calc(100vh - var(--sh))}.pal{left:calc(var(--w)*.355);top:calc(var(--t) + var(--w)*1.075);bottom:auto;transform:translate(-50%,-100%)}.pal.off{transform:translate(-50%,-100%)}.pal img{height:auto;width:calc(var(--w)*.122)}.say{font-size:19px}}
 /* 第一頁：各團吊牌掛在燈串上，點了翻牌放大 */
 .tags{display:none}
 @media(max-width:999px){
@@ -153,32 +156,52 @@ main{padding-bottom:150px}
 
 .nx b{flex:none;font:900 18px/1.3 "Noto Serif TC","Songti TC",serif;color:#ffe3a3}.nx span{flex:1;min-width:0;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nx i{flex:none;width:11px;height:11px;margin-top:5px;border:solid #ffe3a3;border-width:2.5px 0 0 2.5px;transform:rotate(45deg)}
 .door{bottom:calc(env(safe-area-inset-bottom) + 86px)}.door{display:flex;justify-content:center;gap:10px;padding:0 14px}.door a::before{display:none}.door a{flex:0 1 170px;width:auto;padding:9px 12px;border:1.5px solid #6e97a0;border-radius:99px;font-family:inherit;font-weight:700;font-size:15.5px;line-height:1.5;text-align:center;text-decoration:none;letter-spacing:0;white-space:nowrap;color:#2f5a67;background:#fffdf8f2;box-shadow:0 4px 12px #17303a66;animation:none}
-.pal{bottom:calc(env(safe-area-inset-bottom) + 138px)}.pal img{height:clamp(70px,calc(56dvh - 268px),180px)}.say{align-self:center;padding:8px 12px;font-size:15px;line-height:1.4}
+
 }
-@media(max-width:999px) and (max-height:609px){.pal{display:none}}
 #nxd{width:min(100% - 20px,560px);margin:auto auto 0;max-height:82dvh;padding:30px 16px calc(18px + env(safe-area-inset-bottom));border:3px solid #5b4640;border-bottom:0;border-radius:16px 16px 0 0;color:#fff6e2;background:linear-gradient(#35606e,#274650);box-shadow:inset 0 0 0 2px #b39a88}
 #nxd[open]{animation:upp .45s cubic-bezier(.2,.8,.3,1)}@keyframes upp{from{transform:translateY(85%)}to{transform:none}}
 #nxd h2{margin:0 0 16px;padding:0;font-size:22px;text-shadow:none;color:#ffe3a3}#nxd h2::before{display:none}#nxd ul{padding:4px 16px}#nxd li{flex-wrap:nowrap}#nxd li span{flex:1 1 0;min-width:0}#nxd ul::before{display:none}#nxd .x{position:absolute;float:none;top:12px;right:12px;margin:0;background:#17303a}
 #cd{width:min(100% - 24px,460px);margin:auto;max-height:94dvh;padding:16px 8px 12px;border:0;border-radius:0;background:none;overflow:hidden auto;scrollbar-width:none}#cd .fp>*{transition-duration:.75s}
 #cd .x{position:absolute;float:none;top:22px;right:18px;z-index:5;margin:0;background:#2c4c58e6}#cd .bk2 h3{padding-right:52px}
-@media(prefers-reduced-motion:reduce){.tg,#nxd[open]{animation:none}.pal .wv{animation:none}*,.fp>*{transition:none!important}.la,.door a{animation:none}.sc{transition:none!important}}
+/* 手機：背景滿版，從天空鋪到底，不留色塊；吊牌掛在天空和屋頂前，店面和人留出來 */
+@media(max-width:999px){
+:root{--w:max(100vw,80lvh)}
+:root{--l:max(calc(100vw - var(--w)),calc(var(--w)*-.165))}.sc{left:var(--l);top:0;-webkit-mask:none;mask:none;transition:none}
+.top{position:fixed;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top) + 3.2dvh)}.top.ttl b{font-size:min(6.6vw,32px);font-weight:900;line-height:1.4;letter-spacing:.2em;text-indent:.2em}.sc .ttl{display:none}
+.tags{top:calc(env(safe-area-inset-top) + 3.2dvh + min(7vw,32px)*1.4 + 24px)}
+.tg .ti{height:clamp(40px,7.4dvh,76px)}
+.pal{left:calc(var(--l) + var(--w)*.355);top:calc(var(--w)*1.075);bottom:auto;transform:translate(-50%,-100%)}.pal.off{transform:translate(-50%,-100%)}.pal img{height:auto;width:calc(var(--w)*.122)}
+}
+@media(min-width:1000px){.top{display:none}.sc .ttl b{font-size:calc(var(--tw)*.075);font-weight:900;letter-spacing:.2em;text-indent:.2em}}
+/* 吊牌：手繪積雪木框，麻繩掛在燈串上 */
+@media(max-width:999px){
+.tg{padding:15px 11px 10px;border:0;border-radius:0;background:linear-gradient(#fdf3df,#f6e8cf) 50% 60%/calc(100% - 16px) calc(100% - 20px) no-repeat;box-shadow:none;filter:drop-shadow(0 6px 7px #14283099)}
+.tg::before{left:0;right:0;top:-1px;bottom:0;height:auto;border-radius:0;box-shadow:none;background:none;border:0 solid transparent;border-style:solid;border-width:1px;border-image:url(../art/sign.webp) 138 134 77 132/18px 17.5px 10px 17.2px stretch;pointer-events:none}
+.tg::after{content:"";position:absolute;left:13px;right:13px;top:-19px;height:22px;background:url(../art/rope.webp) 0 100%/5.5px 100% no-repeat,url(../art/rope.webp) 100% 100%/5.5px 100% no-repeat;pointer-events:none;z-index:-1}
+.tg b{margin-top:3px;color:#4a2c18}.tg .ti{border-radius:2px}.tg img{filter:saturate(.88) sepia(.08)}.tg .hr{color:#7d3f12}
+.tags{gap:24px 8px}.tags.two::after{top:calc(50% - 9px)}
+.nx:not([hidden]),.door a{border:0;border-radius:6px;color:#fff3dc;background:linear-gradient(#2e1a0f8c,#2e1a0f8c),url(../art/plank.webp) center/100% 100%;text-shadow:0 1px 3px #1c0e06}.nx:not([hidden]){border-radius:8px 8px 0 0;box-shadow:0 -4px 18px #17303a80}.door{z-index:5}.nx b,.nx i{color:#ffe3a3}
+.door{top:calc(env(safe-area-inset-top) + 3.2dvh + min(7vw,32px)*.7 - 16px);bottom:auto;justify-content:space-between;padding:0 10px}.door a{flex:none;padding:5px 10px;font-size:14px;line-height:22px;box-shadow:0 4px 8px #14283080}
+}
+@media(prefers-reduced-motion:reduce){.tg,#nxd[open]{animation:none}.pal .wv,.sc .mo.tk{animation:none}*,.fp>*{transition:none!important}.la,.door a{animation:none}.sc{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="bk" aria-hidden="true"></div><canvas class="fl" aria-hidden="true"></canvas>
-<div class="sc" aria-hidden="true"><img class="bg" src="../art/scene.webp" alt="" width="800" height="1000"><img class="tr" src="../art/train.webp" alt="" width="270" height="330"><div class="ttl"><b>揪團大作戰</b><span>現在開什麼團</span></div></div>
+<div class="sc" aria-hidden="true"><img class="bg" src="../art/scene.webp?v=2" alt="" width="800" height="1000"><img class="tr" src="../art/train.webp" alt="" width="270" height="330"><div class="ttl"><b>揪團大作戰</b></div></div>
+<div class="ttl top" aria-hidden="true"><b>揪團大作戰</b></div>
 <div class="tags"></div>
 <button type="button" class="nx" hidden></button>
 <dialog id="nxd" aria-label="即將開團"></dialog>
-<nav class="door"><a href="../">過年遊戲大廳</a><a href="https://line.me/ti/g2/OM1XPy_mcTFdxl2lrcVuv8QmyvVraOWcujFzJw">加入 LINE 社群</a></nav>
+<nav class="door"><a href="../">遊戲大廳</a><a href="https://line.me/ti/g2/OM1XPy_mcTFdxl2lrcVuv8QmyvVraOWcujFzJw">LINE 社群</a></nav>
 <main>
 <h1 class="vh">揪團大作戰，現在開什麼團</h1>
 <a class="c" href="../"><span class="i" aria-hidden="true">玩</span><span><h3>過年遊戲大廳</h3><span class="d">開房間，用自己的手機一起玩</span></span><span class="go">去玩</span></a>
 <div id="x"><h2><span class="la"></span>正在開團<span class="la"></span></h2><div class="g"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
 <p class="ft"><a href="https://line.me/ti/g2/OM1XPy_mcTFdxl2lrcVuv8QmyvVraOWcujFzJw">加入揪團大作戰 LINE 社群</a></p>
 </main>
-<div class="ledge" aria-hidden="true"></div>
-<div class="pal off"><button type="button"><img alt=""></button><div class="say"></div></div>
+<div class="pal off"><button type="button"><img alt=""></button></div>
+<p class="say hush" role="status"></p>
 <dialog id="cd" aria-label="開團介紹"></dialog>
 <dialog id="dg" aria-label="宣傳圖"></dialog>
 <script>
@@ -253,24 +276,40 @@ X.textContent='';
  var N=L.filter(function(o){return st(o)>now}).sort(function(a,b){return st(a)-st(b)}).slice(0,10);
  if(N.length){X.append(head('即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');var m=el('span');m.append(nm(el('b'),o));if(o.d)m.append(rich(el('small'),o.d.split('\n')[0]));if(pic(o))l.append(img(pic(o),''));l.append(m,el('time',0,md(o.s)+(o.a?' '+o.a:'')+(o.s===o.e?' 一天':'～'+md(o.e).replace(/（.*/,''))));u.append(l)});X.append(u)}next(N,u);
  if(!T.length&&!H.length&&!N.length)X.append(el('p','note','目前沒有開團，之後再來看看。'))}
-// 小店夥伴：每隔一段時間隨機換一位，說歡迎詞、暖心話或提醒快收單。要改間隔、台詞改這裡就好
-var EVERY=20000,PAL=[
- ['pal1','店長姊姊',['歡迎光臨，外面冷，進來慢慢逛。','今天想先看吃的，還是玩的？']],
- ['pal2','列車長',['列車進站囉，好康也到站了！','別急，下一站還是好東西。']],
- ['pal3','小紅帽',['我幫媽媽來看看有什麼好吃的！','這個禮物盒，猜猜裡面是什麼？']],
- ['pal4','雪精靈',['嗨……雪下得好漂亮，你也看到了嗎？','我把一點星光，偷偷放進你的口袋了。']]],
- SOUP=['今天也辛苦了，先喝口熱的再逛。','不用樣樣滿分，有你在就很好。','孩子慢慢長大，你也可以慢慢來。','照顧大家的你，也要記得照顧自己。','晚餐簡單吃也沒關係，一起吃就很香。','今天沒做完的，留給明天就好。','孩子睡著以後的時間，是你的。','累了就停一下，雪會等你的。'];
+// 小店對話：跟著火車進出和媽媽小孩的動作換一段，約 20 秒一次。要改台詞改這裡就好
+// [動作, 客人, [[誰, 台詞]…]]　動作：0 火車進站、小孩拿著書面向我們；1 媽媽指著櫥窗　客人：0 店長姊姊 1 列車長 2 小紅帽 3 雪精靈　誰：k 小孩 m 媽媽 p 客人
+var NAME=['店長姊姊','列車長','小紅帽','雪精靈'],SC=[
+ [0,0,[['k','媽媽你看，我選了這本！'],['m','好，睡前我們一起讀。'],['p','慢慢挑，不急喔。']]],
+ [0,1,[['k','火車到站了！'],['p','小心腳步，慢慢走。'],['m','來，牽好媽媽的手。']]],
+ [0,2,[['p','猜猜盒子裡是什麼？'],['k','是餅乾嗎？'],['m','回家一起打開看看。']]],
+ [0,3,[['p','嗨，雪下得好漂亮。'],['k','媽媽，她有翅膀！'],['m','小聲一點，別嚇到她。']]],
+ [0,0,[['p','今天也辛苦了。'],['m','聽到這句，就不累了。']]],
+ [0,1,[['p','累了就停一下，車會等你。'],['m','好，今天就慢慢來。']]],
+ [0,2,[['k','晚餐吃什麼？'],['m','簡單煮，一起吃就很香。']]],
+ [0,3,[['p','我把星光放進你口袋了。'],['k','真的亮亮的！']]],
+ [1,0,[['m','你看，是小熊那本。'],['k','我想看！'],['p','外面冷，進來慢慢逛。']]],
+ [1,1,[['m','這個禮物盒好漂亮。'],['p','別急，好東西還在路上。']]],
+ [1,2,[['k','我也想要那個！'],['p','我幫媽媽來買好吃的。'],['m','那我們也看看吃的。']]],
+ [1,3,[['m','今天沒做完的，明天再說。'],['k','那現在可以抱抱嗎？'],['p','雪會等你們的。']]],
+ [1,0,[['m','孩子長得好快。'],['p','你也可以慢慢來。']]],
+ [1,1,[['p','照顧大家的你，也要休息。'],['m','那我買點自己愛吃的。']]]];
 (function(){
-var B=document.querySelector('.pal'),b=B.querySelector('button'),im=B.querySelector('img'),y=B.querySelector('.say'),L=document.querySelector('.ledge'),who=-1,lastT='',next=0,vis=false;
-function pick(a){var t;do{t=a[Math.floor(Math.random()*a.length)]}while(a.length>1&&t===lastT);return t}
-function soon(){var n=Date.now(),A=(D||[]).filter(function(o){return o.k==='團購'&&o.e&&start(o)<=n&&at(o.e,o.t)>n&&at(o.e,o.t)-n<1728e5}).sort(function(a,b){return at(a.e,a.t)-at(b.e,b.t)});return A.map(function(o){return '「'+o.n+'」'+md(o.e)+' '+(o.t||'23:59')+' 收單，想買的別忘記喔！'})}
-function talk(){var s=soon(),k=Math.random(),a=s.length&&k<.35?s:k<.75?SOUP:PAL[who][2],t=pick(a);lastT=t;y.textContent='';y.append(el('b',0,PAL[who][1]),t);im.classList.remove('wv');void im.offsetWidth;im.classList.add('wv')}
-function swap(){var n;do{n=Math.floor(Math.random()*PAL.length)}while(n===who);who=n;im.src='../art/'+PAL[n][0]+'.webp';b.setAttribute('aria-label',PAL[n][1]+'，點一下換一句話');talk();next=Date.now()+EVERY}
-// 正在看卡片背面、放大圖時先不出來
-var C=document.getElementById('cd');function busy(){return G.open||C.open||document.getElementById('nxd').open||[].some.call(document.querySelectorAll('.fp.on'),function(f){var r=f.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-60})}
-function show(v){if(v===vis)return;vis=v;B.classList.toggle('off',!v);L.classList.toggle('up',v)}
-b.onclick=function(){talk();next=Date.now()+EVERY};
-setInterval(function(){if(document.hidden)return;if(busy())return show(false);if(!vis){swap();show(true)}else if(Date.now()>next){show(false);next=Infinity}},700);
+var B=document.querySelector('.pal'),b=B.querySelector('button'),im=B.querySelector('img'),y=document.querySelector('.say'),who=-1,last=null,pose=-1,at0=0,tm=[],hid=false,
+ POS={k:[.5,.695],m:[.635,.612]},TOP=[.612,.61,.655,.67];
+function now(){var m=document.querySelector('.sc .m1');return m&&m.classList.contains('v')?0:1}
+function busy(){return G.open||C.open||ND.open||[].some.call(document.querySelectorAll('.fp.on'),function(f){var r=f.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-60})}
+function stop(){tm.forEach(clearTimeout);tm=[];y.classList.add('hush')}
+function act(e,c){if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
+function line(w,t){var p=w==='p'?[.355,TOP[who]]:POS[w];y.textContent=t;y.style.setProperty('--x',p[0]);y.style.setProperty('--y',p[1]);y.classList.remove('hush');act(w==='p'?im:document.querySelector('.sc .mo.v'),w==='p'?'wv':'tk')}
+function soon(){var n=Date.now(),A=(D||[]).filter(function(o){return o.k==='團購'&&o.e&&start(o)<=n&&at(o.e,o.t)>n&&at(o.e,o.t)-n<1728e5});if(!A.length)return null;var o=A[Math.floor(Math.random()*A.length)];
+ return [pose,Math.random()<.5?0:1,[['p',o.n+'到 '+md(o.e).replace(/（.*/,'')+' '+(o.t||'23:59')+' 收單喔。'],['m','還好你提醒，差點忘了。']]]}
+function play(same){stop();at0=Date.now();var A=SC.filter(function(x){return x[0]===pose&&x!==last&&(same?x[1]===who:x[1]!==who)}),s=!same&&Math.random()<.3&&soon();if(s&&s[1]===who)s=null;s=s||A[Math.floor(Math.random()*A.length)];if(!s)return;last=s;
+ var go=function(){who=s[1];im.src='../art/pal'+(who+1)+'.webp';b.setAttribute('aria-label',NAME[who]+'，點一下換一段對話');B.classList.remove('off');
+  s[2].forEach(function(l,i){tm.push(setTimeout(function(){line(l[0],l[1])},900+i*3900),setTimeout(function(){y.classList.add('hush')},900+i*3900+3300))})};
+ if(who===s[1])return go();B.classList.add('off');tm.push(setTimeout(go,650))}
+b.onclick=function(){play(true)};
+setInterval(function(){if(document.hidden)return;if(busy()){if(!hid){hid=true;stop();B.classList.add('off')}return}
+ var p=now();if(p!==pose||hid||Date.now()-at0>24000){pose=p;hid=false;play(false)}},500);
 })();
 try{D=JSON.parse(localStorage.getItem('buy_g')||'null')}catch(e){}
 draw();
