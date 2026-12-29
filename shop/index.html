@@ -53,20 +53,21 @@ section{display:none}section.v{display:block}
 <g class="lan l2"><path d="M374 96v14" fill="none"/><ellipse cx="374" cy="126" rx="18" ry="16" fill="#e0453a"/><path d="M366 142h16M374 142v14" stroke="#f6b93b"/></g>
 </svg>
 <div class="card">
-<section id="login"><h1>社群成員專屬賣場</h1><p class="c">第一次用 LINE 登入一下，<br>之後點連結就直接進去逛。</p><p class="msg c" id="lm"></p><button id="go">用 LINE 登入</button><p class="s c" style="margin:0">只會看到你的 LINE 名稱和頭貼</p></section>
-<section id="nick"><h1>你在社群叫什麼名字？</h1><form id="nf"><label for="n">你在「揪團大作戰」的暱稱</label><input id="n" maxlength="40" autocomplete="off" placeholder="例：台中西屯-小花" required><p class="msg" id="nm"></p><div class="tip">📝 等等下單時，<b>下單備註</b>也寫你自己在社群的暱稱，訂單有問題才找得到你。</div><button id="nb">進賣場</button></form></section>
+<section id="login"><h1>社群成員專屬</h1><p class="c">第一次用 LINE 登入一下，<br>之後點連結就直接進去。</p><p class="msg c" id="lm"></p><button id="go">用 LINE 登入</button><p class="s c" style="margin:0">只會看到你的 LINE 名稱和頭貼</p></section>
+<section id="nick"><h1>你在社群叫什麼名字？</h1><form id="nf"><label for="n">你在「揪團大作戰」的暱稱</label><input id="n" maxlength="40" autocomplete="off" placeholder="例：台中西屯-小花" required><p class="msg" id="nm"></p><div class="tip">📝 等等下單時，<b>下單備註</b>也寫你自己在社群的暱稱，訂單有問題才找得到你。</div><button id="nb">進去逛逛</button></form></section>
 <section id="no"><h1>你還不是社群成員，<br>歡迎加入！</h1><p class="c">社群裡找不到「<b id="who"></b>」</p><p class="msg c" id="like"></p><a class="btn" href="https://line.me/ti/g2/OM1XPy_mcTFdxl2lrcVuv8QmyvVraOWcujFzJw">加入社群</a><ol><li>暱稱取「縣市＋區域－名字」<br>例：台中西屯-小花</li><li>加入後回來按下面的按鈕</li></ol><p class="msg" id="wm"></p><button class="w" id="again">我已經加入了，再查一次</button><button class="lk" id="edit">暱稱打錯了，重新填</button></section>
 <section id="bad"><h1>連線不太順</h1><p class="c">等一下再試一次就好。</p><button id="retry">再試一次</button></section>
+<p class="c" style="margin:4px 0 0"><a href="../buy/" style="color:var(--mute);display:inline-block;padding:8px">回開團首頁</a></p>
 </div></main>
 <script>
 (function(){
 var API='https://script.google.com/macros/s/AKfycbxx2oZy8pohVZyi5iPA6_kx8iS8bwnw7ycfOT3XDZtJmPss6jZjz_m2GEe5vF5p5w-Ozg/exec',
-SELF='https://xuan-games.github.io/shop/',HOST='https://famistore.famiport.com.tw/',$=function(i){return document.getElementById(i)};
+SELF='https://xuan-games.github.io/shop/',$=function(i){return document.getElementById(i)};
 var S={g:function(k){try{return localStorage.getItem('shop_'+k)||''}catch(e){return''}},s:function(k,v){try{v?localStorage.setItem('shop_'+k,v):localStorage.removeItem('shop_'+k)}catch(e){}}};
 var q=new URLSearchParams(location.search),code=q.get('code'),st=q.get('state')||'',to=(q.get('to')||(code||q.get('error')?st.split('.')[1]:'')||'all').replace(/[^a-z0-9]/gi,'')||'all',tok=S.g('t'),nick='',last=null,tm;
 function show(id){clearTimeout(tm);document.body.className='on';['login','nick','no','bad'].forEach(function(x){$(x).className=x===id?'v':''});scrollTo(0,0)}
 function wait(ms){clearTimeout(tm);tm=setTimeout(function(){if(document.body.className!=='on')document.body.className='wait'},ms)}
-function jump(u){if(String(u).indexOf(HOST)!==0)return show('bad');wait(1500);location.replace(u)}
+function jump(u){if(!/^https:\/\//.test(u))return show('bad');wait(1500);location.replace(u)}
 function api(o){o.to=to;o.t=tok;return fetch(API,{method:'POST',body:JSON.stringify(o),referrerPolicy:'no-referrer'}).then(function(r){return r.json()})}
 function got(r){
  if(r.err)return show('bad');
@@ -93,7 +94,7 @@ if(code||q.get('error')){
  run({op:'login',code:code});return}
 if(q.get('new')){S.s('t','');S.s('u_'+to,'');tok='';history.replaceState(null,'',to==='all'?'./':'./?to='+to)}
 var u=S.g('u_'+to).split('|');
-if(tok&&u[1]&&Date.now()-u[0]<432e5)return jump(u[1]);
+if(tok&&u[1]&&Date.now()-u[0]<72e5)return jump(u[1]);
 if(!tok)return show('login');
 run({op:'go'});
 addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
