@@ -125,6 +125,8 @@ h2{color:#fffaf0;text-shadow:0 1px 10px #17303a,0 0 22px #ffd78a80}.note,.ft a{c
 .say{--f:"LXGW WenKai TC","Kaiti TC","BiauKai","Noto Serif TC",serif;position:fixed;z-index:4;margin:0;pointer-events:none;width:max-content;max-width:9.4em;text-align:center;text-wrap:balance;font:700 15px/1.45 var(--f);letter-spacing:.03em;color:#fffdf6;text-shadow:0 0 2px #17303a,0 0 4px #17303a,0 0 7px #17303a,0 1px 12px #17303a;transform:translate(-50%,-100%);transition:opacity .6s}.say.hush{opacity:0}
 .say{left:clamp(4.9em,calc(var(--l) + var(--w)*var(--x)),calc(100vw - 4.9em));top:calc(var(--t) + var(--w)*1.25*var(--y))}
 .sc .mo.tk{animation:tk .55s ease-in-out 2;transform-origin:50% 100%}@keyframes tk{50%{transform:translateY(-1.1%) rotate(.5deg)}}
+.sc .a1{left:53.23%;top:70.68%;width:15.05%}.sc .a2{left:53.52%;top:71.02%;width:14.45%}.sc .a3{left:51.66%;top:68.14%;width:18.18%}.sc .a4{left:53.68%;top:70.56%;width:14.13%}.sc .a5{left:53.07%;top:62.39%;width:15.36%}
+.sc .act{opacity:0;transition:opacity .7s ease-in-out}.sc .act.v{opacity:1}.sc.ac .mo{opacity:0;transition-delay:0s}.sc .act.tk{animation:tk .55s ease-in-out 2;transform-origin:50% 100%}
 :root{--t:0px}.sc .m1,.sc .m2{margin-left:-6%}
 @media(max-width:999px){
 main{padding-bottom:150px}
@@ -183,7 +185,7 @@ main{padding-bottom:150px}
 .nx:not([hidden]),.door a{border:0;border-radius:6px;color:#fff3dc;background:linear-gradient(#2e1a0f8c,#2e1a0f8c),url(../art/plank.webp) center/100% 100%;text-shadow:0 1px 3px #1c0e06}.nx:not([hidden]){border-radius:8px 8px 0 0;box-shadow:0 -4px 18px #17303a80}.door{z-index:5}.nx b,.nx i{color:#ffe3a3}
 .door{top:calc(env(safe-area-inset-top) + 3.2dvh + min(7vw,32px)*.7 - 16px);bottom:auto;justify-content:space-between;padding:0 10px}.door a{flex:none;padding:5px 10px;font-size:14px;line-height:22px;box-shadow:0 4px 8px #14283080}
 }
-@media(prefers-reduced-motion:reduce){.tg,#nxd[open]{animation:none}.pal .wv,.sc .mo.tk{animation:none}*,.fp>*{transition:none!important}.la,.door a{animation:none}.sc{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.tg,#nxd[open]{animation:none}.pal .wv,.sc .mo.tk,.sc .act.tk{animation:none}*,.fp>*{transition:none!important}.la,.door a{animation:none}.sc{transition:none!important}}
 </style>
 </head>
 <body>
@@ -277,7 +279,7 @@ X.textContent='';
  if(N.length){X.append(head('即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');var m=el('span');m.append(nm(el('b'),o));if(o.d)m.append(rich(el('small'),o.d.split('\n')[0]));if(pic(o))l.append(img(pic(o),''));l.append(m,el('time',0,md(o.s)+(o.a?' '+o.a:'')+(o.s===o.e?' 一天':'～'+md(o.e).replace(/（.*/,''))));u.append(l)});X.append(u)}next(N,u);
  if(!T.length&&!H.length&&!N.length)X.append(el('p','note','目前沒有開團，之後再來看看。'))}
 // 小店對話：跟著火車進出和媽媽小孩的動作換一段，約 20 秒一次。要改台詞改這裡就好
-// [動作, 客人, [[誰, 台詞]…]]　動作：0 火車進站、小孩拿著書面向我們；1 媽媽指著櫥窗　客人：0 店長姊姊 1 列車長 2 小紅帽 3 雪精靈　誰：k 小孩 m 媽媽 p 客人
+// [動作, 客人, [[誰, 台詞]…]]　動作：0 火車進站、小孩拿著書面向我們；1 媽媽指著櫥窗；2 都可以　客人：0 店長姊姊 1 列車長 2 小紅帽 3 雪精靈　列車長只在火車進站時出現。誰：k 小孩 m 媽媽 p 客人。台詞後面可再加姿勢：1 小孩貼耳說 2 媽媽貼耳說 3 眼眶泛淚 4 抱抱 5 媽媽背影看小孩玩雪
 var NAME=['店長姊姊','列車長','小紅帽','雪精靈'],SC=[
  [0,0,[['k','媽媽你看，我選了這本！'],['m','好，睡前我們一起讀。'],['p','慢慢挑，不急喔。']]],
  [0,1,[['k','火車到站了！'],['p','小心腳步，慢慢走。'],['m','來，牽好媽媽的手。']]],
@@ -288,25 +290,106 @@ var NAME=['店長姊姊','列車長','小紅帽','雪精靈'],SC=[
  [0,2,[['k','晚餐吃什麼？'],['m','簡單煮，一起吃就很香。']]],
  [0,3,[['p','我把星光放進你口袋了。'],['k','真的亮亮的！']]],
  [1,0,[['m','你看，是小熊那本。'],['k','我想看！'],['p','外面冷，進來慢慢逛。']]],
- [1,1,[['m','這個禮物盒好漂亮。'],['p','別急，好東西還在路上。']]],
+ [1,0,[['m','這個禮物盒好漂亮。'],['p','我幫你包得更漂亮。']]],
  [1,2,[['k','我也想要那個！'],['p','我幫媽媽來買好吃的。'],['m','那我們也看看吃的。']]],
  [1,3,[['m','今天沒做完的，明天再說。'],['k','那現在可以抱抱嗎？'],['p','雪會等你們的。']]],
  [1,0,[['m','孩子長得好快。'],['p','你也可以慢慢來。']]],
- [1,1,[['p','照顧大家的你，也要休息。'],['m','那我買點自己愛吃的。']]]];
+ [0,1,[['p','照顧大家的你，也要休息。'],['m','那我買點自己愛吃的。']]],
+ // 心靈雞湯
+ [0,0,[['p','你已經做得很好了。'],['m','謝謝，我正需要這句。']]],
+ [0,0,[['m','有時候覺得自己好慢。'],['p','慢慢走，也會到家。']]],
+ [0,0,[['k','媽媽，你累了嗎？'],['m','抱你一下，就好多了。']]],
+ [0,1,[['p','錯過一班，還有下一班。'],['m','嗯，日子也是這樣。']]],
+ [0,1,[['m','今天又手忙腳亂。'],['p','平安到站，就是好日子。']]],
+ [0,1,[['k','火車也會累嗎？'],['p','會啊，所以要停下來休息。'],['m','那我們也休息一下。']]],
+ [0,2,[['p','我媽媽說，笑一個就不冷了。'],['m','你媽媽說得真好。']]],
+ [0,2,[['k','我今天有幫忙喔！'],['m','有你在，媽媽就有力氣。']]],
+ [0,3,[['p','再小的光，也能照亮一段路。'],['m','難怪今晚特別亮。']]],
+ [0,3,[['m','雪停了就會放晴吧？'],['p','會的，每次都會。']]],
+ [1,0,[['m','家裡還是亂亂的。'],['p','亂亂的，也是有人愛的家。']]],
+ [1,0,[['p','對自己好一點，不用理由。'],['m','好，今天就聽你的。']]],
+ [1,0,[['k','媽媽最漂亮了！'],['m','這句夠我開心一整天。']]],
+ [0,1,[['p','不用趕，你有自己的時刻表。'],['m','聽了好安心。']]],
+ [0,1,[['m','孩子以後會記得這些嗎？'],['p','會記得，有你牽著的手。']]],
+ [1,2,[['p','跌倒了，再站起來就好。'],['k','我也會！'],['m','媽媽也在學。']]],
+ [1,2,[['k','長大以後還可以牽手嗎？'],['m','一輩子都可以。']]],
+ [1,3,[['p','難過的時候，可以慢慢融化。'],['m','哭完再笑，也沒關係。']]],
+ [1,3,[['m','今天好像什麼都沒做。'],['p','你陪了他一整天呀。']]],
+ // 小孩的天真（客人填 -1＝只有媽媽和小孩，旁人先退場）
+ [0,-1,[['k','媽媽，雪可以加糖吃嗎？'],['m','不行，那是地上的。'],['k','那天上的呢？']]],
+ [0,-1,[['k','我長大要養媽媽！'],['m','用什麼養？'],['k','用我的餅乾，分你一半。']]],
+ [0,-1,[['k','媽媽，你以前也是小孩嗎？'],['m','是啊。'],['k','那時候誰幫我煮飯？']]],
+ [0,-1,[['k','我沒有偷吃餅乾。'],['m','那嘴巴上是什麼？'],['k','是餅乾偷親我。']]],
+ [0,1,[['k','火車晚上睡哪裡？'],['p','睡在車庫裡。'],['k','那誰幫它蓋被子？']]],
+ [0,3,[['k','你的翅膀要洗澡嗎？'],['p','要喔，用雪洗。'],['k','好冷！我不要當精靈了。']]],
+ [1,-1,[['k','我們買那個，不用錢！'],['m','怎麼會不用錢？'],['k','用手機嗶一下就好了呀。']]],
+ [1,-1,[['m','只能選一個喔。'],['k','那我選一個，媽媽選一個。'],['k','媽媽選我喜歡的那個！']]],
+ [1,0,[['k','姊姊，這裡有賣弟弟嗎？'],['p','這個沒有賣耶。'],['k','那有賣會收玩具的嗎？']]],
+ [1,2,[['k','我五歲了，已經很老了。'],['p','我六歲，比你更老。'],['m','那媽媽怎麼辦？']]],
+ // 各人說自己身分的話
+ [0,1,[['p','車票請收好喔。'],['k','我可以蓋章嗎？'],['p','好，給你蓋一個雪花章。']]],
+ [0,1,[['p','小朋友，要去哪一站？'],['k','媽媽去哪，我就去哪。']]],
+ [1,0,[['p','這本我自己看到哭。'],['m','那我要先準備衛生紙。']]],
+ [1,0,[['p','小客人，今天想找什麼？'],['k','找一個讓媽媽笑的。'],['p','你已經帶來了呀。']]],
+ [1,2,[['p','我要買給外婆的。'],['k','我也想送外婆！'],['m','好，我們一起挑。']]],
+ [0,3,[['p','許個願，我幫你藏進雪裡。'],['k','我想要媽媽不要太累。'],['m','（傻孩子，謝謝你。）']]],
+ // 媽媽心裡的話，用括號
+ [0,-1,[['m','（手還這麼小，再讓我牽久一點。）']]],
+ [0,-1,[['k','媽媽，抱抱！'],['m','（總有一天會抱不動，今天要抱緊。）',4]]],
+ [0,-1,[['m','（你學走路，我學放手。）']]],
+ [0,-1,[['m','（剛剛對你太大聲了，對不起。）'],['k','媽媽，我還是最喜歡你。']]],
+ [1,-1,[['m','（以前踮腳才看得到，現在不用了。）'],['m','（你長大得好快。）']]],
+ [1,-1,[['m','（不求你第一名，只要你開開心心。）']]],
+ [1,-1,[['m','（我也是第一次當媽媽。）'],['m','（謝謝你，一直等我學會。）']]],
+ [1,-1,[['m','（你睡著以後，我又看了你好久。）']]],
+ // 小孩對媽媽告白
+ [0,-1,[['k','媽媽，我最喜歡的地方是你旁邊。'],['m','媽媽也是。']]],
+ [0,-1,[['k','下輩子我還要當你的小孩。',1],['m','好，那我們說好了。',3]]],
+ [0,-1,[['k','媽媽哭哭的時候，換我抱你。',3],['m','你怎麼這麼會抱。',4]]],
+ [0,-1,[['k','等你老了，換我牽你過馬路。'],['m','好，那你要牽緊喔。']]],
+ [0,-1,[['k','我在肚子裡就認識你了。'],['m','嗯，媽媽也等你好久了。']]],
+ [1,-1,[['k','我要把最大的禮物送媽媽。'],['m','你就是最大的那個呀。']]],
+ [1,-1,[['k','媽媽，你今天有開心嗎？'],['m','有啊，你問了就很開心。']]],
+ [1,-1,[['k','媽媽不用很厲害，有來就好。',1],['m','（這句話，我會記一輩子。）',3]]],
+ [1,-1,[['k','你去上班，我會想你一百次。'],['m','那媽媽想你一百零一次。']]],
+ [1,-1,[['k','媽媽煮的最好吃。'],['m','今天有點燒焦耶。'],['k','那也是媽媽的味道。']]],
+ // 悄悄話、眼眶泛淚、抱抱
+ [2,-1,[['k','跟你說一個祕密喔。',1],['k','你是我最喜歡的人。',1],['m','（眼睛怎麼濕濕的。）',3],['m','媽媽也最喜歡你。',4]]],
+ [2,-1,[['m','偷偷告訴你。',2],['m','你出生那天，我最開心。',2],['k','比吃蛋糕還開心嗎？',3],['m','比全世界的蛋糕都開心。',4]]],
+ [2,-1,[['k','我的願望許好了。',1],['k','我要媽媽一直健健康康。',1],['m','（你什麼時候長大的。）',3],['m','好，我答應你。',4]]],
+ [2,-1,[['k','下次換我煮飯給你吃。',1],['m','你會煮什麼？',3],['k','我會倒麥片！',3],['m','那一定最好吃。',4]]],
+ [2,-1,[['m','謝謝你，選我當媽媽。',2],['k','我在天上排隊排好久耶！',2],['m','（原來等的人，不只有我。）',3],['k','再抱緊一點！',4]]],
+ [2,-1,[['m','就算我生氣，也一樣愛你。',2],['k','我知道呀，我也是。',2],['m','對不起，剛剛太大聲了。',3],['k','抱抱就好了。',4]]],
+ // 媽媽的背影
+ [2,-1,[['k','媽媽你看，我的雪球！',5],['m','（以前，是你追著我跑。）',5],['m','（以後，換我看你的背影了。）',5],['k','媽媽，換我抱你！',4]]],
+ [2,-1,[['m','（慢一點長大，好不好。）',5],['k','最圓的這顆，給媽媽！',5],['m','（你總是把最好的給我。）',3],['m','謝謝你，我會好好收著。',4]]],
+ [2,-1,[['m','（我也曾是別人的小孩。）',5],['m','（現在，我是你的全世界。）',5],['k','媽媽快來一起玩！',5]]],
+ [2,-1,[['m','（小時候，媽媽也這樣看著我吧。）',5],['m','（等等打個電話給媽媽。）',5]]]];
+// 夾雜開團小提醒的機率（0.25＝大約四段有一段，其他都是聊天和雞湯）
+var AD=.25;
 (function(){
-var B=document.querySelector('.pal'),b=B.querySelector('button'),im=B.querySelector('img'),y=document.querySelector('.say'),who=-1,last=null,pose=-1,at0=0,tm=[],hid=false,
- POS={k:[.5,.695],m:[.635,.612]},TOP=[.612,.61,.655,.67];
+var B=document.querySelector('.pal'),b=B.querySelector('button'),im=B.querySelector('img'),y=document.querySelector('.say'),who=-1,used=[],AC=0,AI=[1,2,3,4,5].map(function(k){var g=new Image();g.src='../art/act'+k+'.webp';g.alt='';g.className='act a'+k;var q=document.querySelector('.sc');q.insertBefore(g,q.querySelector('.ttl'));return g}),pose=-1,at0=0,tm=[],hid=false,
+ POS={k:[.5,.695],m:[.635,.612]},TOP=[.612,.61,.655,.67],AP=[0,{k:[.65,.702],m:[.575,.7]},{k:[.555,.702],m:[.635,.702]},{k:[.545,.706],m:[.63,.674]},{k:[.64,.7],m:[.57,.698]},{k:[.5,.76],m:[.615,.616]}];
+function acts(k){AC=k;AI.forEach(function(g,i){g.classList.toggle('v',i===k-1)});document.querySelector('.sc').classList.toggle('ac',!!k)}
 function now(){var m=document.querySelector('.sc .m1');return m&&m.classList.contains('v')?0:1}
 function busy(){return G.open||C.open||ND.open||[].some.call(document.querySelectorAll('.fp.on'),function(f){var r=f.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-60})}
-function stop(){tm.forEach(clearTimeout);tm=[];y.classList.add('hush')}
+function stop(){tm.forEach(clearTimeout);tm=[];y.classList.add('hush');acts(0)}
 function act(e,c){if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
-function line(w,t){var p=w==='p'?[.355,TOP[who]]:POS[w];y.textContent=t;y.style.setProperty('--x',p[0]);y.style.setProperty('--y',p[1]);y.classList.remove('hush');act(w==='p'?im:document.querySelector('.sc .mo.v'),w==='p'?'wv':'tk')}
-function soon(){var n=Date.now(),A=(D||[]).filter(function(o){return o.k==='團購'&&o.e&&start(o)<=n&&at(o.e,o.t)>n&&at(o.e,o.t)-n<1728e5});if(!A.length)return null;var o=A[Math.floor(Math.random()*A.length)];
- return [pose,Math.random()<.5?0:1,[['p',o.n+'到 '+md(o.e).replace(/（.*/,'')+' '+(o.t||'23:59')+' 收單喔。'],['m','還好你提醒，差點忘了。']]]}
-function play(same){stop();at0=Date.now();var A=SC.filter(function(x){return x[0]===pose&&x!==last&&(same?x[1]===who:x[1]!==who)}),s=!same&&Math.random()<.3&&soon();if(s&&s[1]===who)s=null;s=s||A[Math.floor(Math.random()*A.length)];if(!s)return;last=s;
- var go=function(){who=s[1];im.src='../art/pal'+(who+1)+'.webp';b.setAttribute('aria-label',NAME[who]+'，點一下換一段對話');B.classList.remove('off');
-  s[2].forEach(function(l,i){tm.push(setTimeout(function(){line(l[0],l[1])},900+i*3900),setTimeout(function(){y.classList.add('hush')},900+i*3900+3300))})};
- if(who===s[1])return go();B.classList.add('off');tm.push(setTimeout(go,650))}
+function line(w,t,k){k=k||0;var ch=k!==AC;if(ch)acts(k);var p=w==='p'?[.355,TOP[who]]:k?AP[k][w]:POS[w];y.textContent=t;y.style.setProperty('--x',p[0]);y.style.setProperty('--y',p[1]);y.classList.remove('hush');if(!ch)act(w==='p'?im:k?AI[k-1]:document.querySelector('.sc .mo.v'),w==='p'?'wv':'tk')}
+// 小提醒：快收單、折扣碼、現在開什麼，內容自動抓開團資料
+function soon(){var n=Date.now(),R=function(a){return a[Math.floor(Math.random()*a.length)]},A=(D||[]).filter(function(o){return o.k==='團購'&&o.e&&start(o)<=n&&at(o.e,o.t)>n}),X=[];if(!A.length)return null;
+ var E=A.filter(function(o){return at(o.e,o.t)-n<1728e5}),K=A.map(function(o){return [o,code(o,(o.d||'').split('\n'))]}).filter(function(x){return x[1]}),I=A.map(function(o){return [o,(o.d||'').split('\n')[0].replace(/[*＊]/g,'').split('，')[0]]}).filter(function(x){return x[1]&&x[1].length<16&&!/折扣碼/.test(x[1])});
+ if(E.length){var o=R(E);X.push([pose===0?1:0,['p',o.n+'到 '+md(o.e).replace(/（.*/,'')+' '+(o.t||'23:59')+' 收單喔。'],['m',R(['還好你提醒，差點忘了。','好，我先記下來。','那今晚就來看看。'])]])}
+ if(K.length){var k=R(K);X.push([0,['m',k[0].n+'有折扣碼嗎？'],['p','有，結帳記得輸入 '+k[1]+'。']],[0,['p',k[0].n+'記得輸入 '+k[1]+' 喔。'],['m','好險有問你。']])}
+ if(I.length){var i=R(I);X.push([0,['m','最近有開什麼團？'],['p',i[0].n+'，'+i[1]+'。'],['m','好，我來看看。']])}
+ if(!X.length)return null;var x=R(X);return [pose,x[0],x.slice(1)]}
+function play(same){stop();at0=Date.now();var ok=function(x){return (x[0]===pose||x[0]===2)&&(same?x[1]===who:x[1]<0||x[1]!==who)},A=SC.filter(function(x){return ok(x)&&used.indexOf(x)<0}),s=!same&&Math.random()<AD&&soon();
+ if(!A.length){used=[];A=SC.filter(ok)}
+ if(!s){s=A[Math.floor(Math.random()*A.length)];used.push(s)}
+ var g=s[1];
+ var go=function(){who=g;if(g>=0){im.src='../art/pal'+(g+1)+'.webp';b.setAttribute('aria-label',NAME[g]+'，點一下換一段對話');B.classList.remove('off')}
+  s[2].forEach(function(l,i){tm.push(setTimeout(function(){line(l[0],l[1],l[2])},900+i*3900),setTimeout(function(){y.classList.add('hush')},900+i*3900+3300))});if(s[2][s[2].length-1][2])tm.push(setTimeout(function(){acts(0)},900+s[2].length*3900+600))};
+ if(who===g&&!B.classList.contains('off')||g<0&&who<0)return go();B.classList.add('off');tm.push(setTimeout(go,650))}
 b.onclick=function(){play(true)};
 setInterval(function(){if(document.hidden)return;if(busy()){if(!hid){hid=true;stop();B.classList.add('off')}return}
  var p=now();if(p!==pose||hid||Date.now()-at0>24000){pose=p;hid=false;play(false)}},500);
