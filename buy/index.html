@@ -38,7 +38,7 @@ li{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;padding:11px 0;bo
 .note{font-size:14.5px;color:var(--mute);margin:12px 4px 0}.ft{text-align:center;margin-top:36px}.ft a{color:var(--amber);display:inline-block;padding:12px;text-underline-offset:5px}
 .sk{height:80px;border-radius:16px;background:#2b326c99}
 /* 產品圖＋文宣 */
-.c.ph{grid-template-columns:1fr auto}.pic{grid-column:1/-1;display:block;width:calc(100% + 28px);margin:-14px -14px 14px;padding:0;border:0;background:#fff;border-radius:15px 15px 0 0;overflow:hidden;cursor:pointer;aspect-ratio:16/10}.big .pic{aspect-ratio:2/1}
+.c.ph{grid-template-columns:1fr auto}.pic{grid-column:1/-1;display:block;width:calc(100% + 28px);margin:-14px -14px 14px;padding:0;border:0;background:#fff;border-radius:15px 15px 0 0;overflow:hidden;cursor:pointer;aspect-ratio:16/10}.big .pic{aspect-ratio:16/10}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .bt{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.bt>*{display:block;text-align:center;text-decoration:none;font-family:inherit;font-size:16px;line-height:1.4;padding:11px 8px;border:0;cursor:pointer}.bt .n{align-self:center;cursor:default}
 .see{border-radius:99px;font-weight:700;color:var(--amber);background:#141a4299;box-shadow:inset 0 0 0 1px #ffc46b80}
@@ -134,7 +134,7 @@ main{padding-bottom:150px}
 
 
 }
-@media(min-width:1000px){:root{--w:var(--sw);--l:0px;--t:calc(100vh - var(--sh))}.pal{left:calc(var(--w)*.355);top:calc(var(--t) + var(--w)*1.075);bottom:auto;transform:translate(-50%,-100%)}.pal.off{transform:translate(-50%,-100%)}.pal img{height:auto;width:calc(var(--w)*.122)}.say{font-size:19px}}
+@media(min-width:1000px){:root{--w:var(--sw);--l:0px;--t:calc(100vh - var(--sh))}.pal{left:calc(var(--w)*.355);top:calc(var(--t) + var(--w)*1.075);bottom:auto;transform:translate(-50%,-100%)}.pal.off{transform:translate(-50%,-100%)}.pal img{height:auto;width:calc(var(--w)*var(--pw,.122))}.say{font-size:19px}}
 /* 第一頁：各團吊牌掛在燈串上，點了翻牌放大 */
 .tags{display:none}
 @media(max-width:999px){
@@ -172,7 +172,7 @@ main{padding-bottom:150px}
 .top{position:fixed;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top) + 3.2dvh)}.top.ttl b{font-size:min(6.6vw,32px);font-weight:900;line-height:1.4;letter-spacing:.2em;text-indent:.2em}.sc .ttl{display:none}
 .tags{top:calc(env(safe-area-inset-top) + 3.2dvh + min(7vw,32px)*1.4 + 24px)}
 .tg .ti{height:clamp(40px,7.4dvh,76px)}
-.pal{left:calc(var(--l) + var(--w)*.355);top:calc(var(--w)*1.075);bottom:auto;transform:translate(-50%,-100%)}.pal.off{transform:translate(-50%,-100%)}.pal img{height:auto;width:calc(var(--w)*.122)}
+.pal{left:calc(var(--l) + var(--w)*.355);top:calc(var(--w)*1.075);bottom:auto;transform:translate(-50%,-100%)}.pal.off{transform:translate(-50%,-100%)}.pal img{height:auto;width:calc(var(--w)*var(--pw,.122))}
 }
 @media(min-width:1000px){.top{display:none}.sc .ttl b{font-size:calc(var(--tw)*.075);font-weight:900;letter-spacing:.2em;text-indent:.2em}}
 /* 吊牌：手繪積雪木框，麻繩掛在燈串上 */
@@ -279,8 +279,9 @@ X.textContent='';
  if(N.length){X.append(head('即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');var m=el('span');m.append(nm(el('b'),o));if(o.d)m.append(rich(el('small'),o.d.split('\n')[0]));if(pic(o))l.append(img(pic(o),''));l.append(m,el('time',0,md(o.s)+(o.a?' '+o.a:'')+(o.s===o.e?' 一天':'～'+md(o.e).replace(/（.*/,''))));u.append(l)});X.append(u)}next(N,u);
  if(!T.length&&!H.length&&!N.length)X.append(el('p','note','目前沒有開團，之後再來看看。'))}
 // 小店對話：跟著火車進出和媽媽小孩的動作換一段，約 20 秒一次。要改台詞改這裡就好
-// [動作, 客人, [[誰, 台詞]…]]　動作：0 火車進站、小孩拿著書面向我們；1 媽媽指著櫥窗；2 都可以　客人：0 店長姊姊 1 列車長 2 小紅帽 3 雪精靈　列車長只在火車進站時出現。誰：k 小孩 m 媽媽 p 客人。台詞後面可再加姿勢：1 小孩貼耳說 2 媽媽貼耳說 3 眼眶泛淚 4 抱抱 5 媽媽背影看小孩玩雪
-var NAME=['店長姊姊','列車長','小紅帽','雪精靈'],SC=[
+// [動作, 客人, [[誰, 台詞]…]]　動作：0 火車進站、小孩拿著書面向我們；1 媽媽指著櫥窗；2 都可以　客人：0 店長姊姊 1 列車長 2 小紅帽 3 雪精靈 4 外婆（媽媽的媽媽） 5 郵差 6 烤地瓜伯伯 7 小貓（只會喵）　列車長只在火車進站時出現。誰：k 小孩 m 媽媽 p 客人。台詞後面可再加姿勢：1 小孩貼耳說 2 媽媽貼耳說 3 眼眶泛淚 4 抱抱 5 媽媽背影看小孩玩雪
+// 第四格可填日期 '2026-12-30'：到了那天才會出現，而且當天打開先播，之後混進平常的對話
+var NAME=['店長姊姊','列車長','小紅帽','雪精靈','外婆','郵差','烤地瓜伯伯','小貓'],SC=[
  [0,0,[['k','媽媽你看，我選了這本！'],['m','好，睡前我們一起讀。'],['p','慢慢挑，不急喔。']]],
  [0,1,[['k','火車到站了！'],['p','小心腳步，慢慢走。'],['m','來，牽好媽媽的手。']]],
  [0,2,[['p','猜猜盒子裡是什麼？'],['k','是餅乾嗎？'],['m','回家一起打開看看。']]],
@@ -410,12 +411,36 @@ var NAME=['店長姊姊','列車長','小紅帽','雪精靈'],SC=[
  [2,-1,[['m','（鞋子又小了一號。）',5],['m','（時間都偷偷藏在你腳上。）',5],['k','媽媽，我跑得好快！',5]]],
  [2,-1,[['m','（以後你會有自己的路。）',5],['m','（今天，先陪我看雪。）',5],['k','媽媽，手借我暖一下！',4]]],
  [2,-1,[['k','我堆了媽媽和我！',5],['m','怎麼媽媽比較小？',5],['k','因為換我保護你呀。',4]]],
- [2,-1,[['m','（原來幸福，是這麼小的背影。）',5],['k','媽媽，你在笑什麼？',5],['m','笑我運氣真好。',4]]]];
+ [2,-1,[['m','（原來幸福，是這麼小的背影。）',5],['k','媽媽，你在笑什麼？',5],['m','笑我運氣真好。',4]]],
+ // 外婆
+ [2,4,[['m','媽，天冷你怎麼來了？'],['p','想看看我的孩子。'],['m','（在她眼裡，我還是小孩。）']],'2026-12-30'],
+ [2,4,[['p','你小時候也愛站這裡看。'],['k','媽媽也有小時候？'],['p','有喔，跟你一樣愛哭。']]],
+ [2,4,[['p','橘子剝好了，給你。'],['m','我都當媽了，你還幫我剝。'],['p','當媽了，也是我女兒。']]],
+ [2,4,[['k','外婆，你的手皺皺的。'],['p','因為牽過很多次你媽媽呀。']]],
+ [2,4,[['p','有沒有吃飽？'],['m','（她每次都問這句。）'],['m','（原來這句，就是我愛你。）']]],
+ [2,4,[['m','媽，以前辛苦你了。'],['p','看你好好的，就不苦了。']]],
+ // 郵差
+ [2,5,[['p','有一封信，給今天很累的人。'],['m','上面寫什麼？'],['p','寫著，你已經很棒了。']],'2026-12-30'],
+ [2,5,[['k','有我的信嗎？'],['p','有，是明年的你寄來的。'],['k','他長高了嗎？']]],
+ [2,5,[['p','想說的話，要趁早寄。'],['m','（那我今天就說出口。）']]],
+ [2,5,[['k','我畫了媽媽，要寄給媽媽。'],['p','這麼近，用抱的比較快喔。']]],
+ [2,5,[['p','慢慢寄的信，也會到。'],['m','慢慢來的日子，也是。']]],
+ // 烤地瓜伯伯
+ [2,6,[['p','剛烤好的，先暖暖手。'],['k','好燙！可是好香！'],['m','人生太冷，就吃點熱的。']],'2026-12-30'],
+ [2,6,[['p','醜的地瓜，通常最甜。'],['k','那我以後不洗臉！']]],
+ [2,6,[['p','最大的那半，要給誰？'],['k','給媽媽！'],['m','（其實我最愛看你吃。）']]],
+ [2,6,[['p','慢慢烤，才會甜。'],['m','孩子也是，我也是。']]],
+ [2,6,[['p','我女兒小時候也這麼高。'],['m','現在呢？'],['p','現在換她叫我多穿一點。']]],
+ // 小貓
+ [2,7,[['p','喵。'],['k','牠說牠也想要抱抱。'],['m','是你想要吧？']],'2026-12-30'],
+ [2,7,[['k','貓咪，你的媽媽呢？'],['p','喵。'],['k','那我的媽媽，借你一下下。']]],
+ [2,7,[['p','喵～'],['m','今天也辛苦你了。'],['k','牠哪有辛苦，牠在睡覺！']]],
+ [2,7,[['k','圍巾是誰幫你圍的？'],['p','喵。'],['m','一定是很愛牠的人。']]]];
 // 夾雜開團小提醒的機率（0.25＝大約四段有一段，其他都是聊天和雞湯）
 var AD=.25;
 (function(){
 var B=document.querySelector('.pal'),b=B.querySelector('button'),im=B.querySelector('img'),y=document.querySelector('.say'),who=-1,used=[],AC=0,AI=[1,2,3,4,5].map(function(k){var g=new Image();g.src='../art/act'+k+'.webp';g.alt='';g.className='act a'+k;var q=document.querySelector('.sc');q.insertBefore(g,q.querySelector('.ttl'));return g}),pose=-1,at0=0,tm=[],hid=false,
- POS={k:[.5,.695],m:[.635,.612]},TOP=[.612,.61,.655,.67],AP=[0,{k:[.65,.702],m:[.575,.7]},{k:[.555,.702],m:[.635,.702]},{k:[.545,.706],m:[.63,.674]},{k:[.64,.7],m:[.57,.698]},{k:[.5,.76],m:[.615,.616]}];
+ POS={k:[.5,.695],m:[.635,.612]},TOP=[.612,.61,.655,.67,.632,.618,.603,.787],PW=[.122,.122,.122,.122,.084,.098,.111,.059],AP=[0,{k:[.65,.702],m:[.575,.7]},{k:[.555,.702],m:[.635,.702]},{k:[.545,.706],m:[.63,.674]},{k:[.64,.7],m:[.57,.698]},{k:[.5,.76],m:[.615,.616]}];
 function acts(k){AC=k;AI.forEach(function(g,i){g.classList.toggle('v',i===k-1)});document.querySelector('.sc').classList.toggle('ac',!!k)}
 function now(){var m=document.querySelector('.sc .m1');return m&&m.classList.contains('v')?0:1}
 function busy(){return G.open||C.open||ND.open||[].some.call(document.querySelectorAll('.fp.on'),function(f){var r=f.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-60})}
@@ -429,11 +454,12 @@ function soon(){var n=Date.now(),R=function(a){return a[Math.floor(Math.random()
  if(K.length){var k=R(K);X.push([0,['m',k[0].n+'有折扣碼嗎？'],['p','有，結帳記得輸入 '+k[1]+'。']],[0,['p',k[0].n+'記得輸入 '+k[1]+' 喔。'],['m','好險有問你。']])}
  if(I.length){var i=R(I);X.push([0,['m','最近有開什麼團？'],['p',i[0].n+'，'+i[1]+'。'],['m','好，我來看看。']])}
  if(!X.length)return null;var x=R(X);return [pose,x[0],x.slice(1)]}
-function play(same){stop();at0=Date.now();var ok=function(x){return (x[0]===pose||x[0]===2)&&(same?x[1]===who:x[1]<0||x[1]!==who)},A=SC.filter(function(x){return ok(x)&&used.indexOf(x)<0}),s=!same&&Math.random()<AD&&soon();
- if(!A.length){used=[];A=SC.filter(ok)}
+function play(same){stop();at0=Date.now();var td=new Date(at0+288e5).toISOString().slice(0,10),ok=function(x){return !(x[3]>td)&&(x[0]===pose||x[0]===2)&&(same?x[1]===who:x[1]<0||x[1]!==who)},A=SC.filter(function(x){return ok(x)&&used.indexOf(x)<0}),N=same?[]:SC.filter(function(x){return x[3]===td&&(x[0]===pose||x[0]===2)&&used.indexOf(x)<0}),s=N[0];if(s)used.push(s);else s=!same&&Math.random()<AD&&soon();
+ if(!A.length){used=SC.filter(function(x){return x[3]===td});A=SC.filter(ok)}
+ if(!s&&!A.length)return same?play():0;
  if(!s){s=A[Math.floor(Math.random()*A.length)];used.push(s)}
  var g=s[1];
- var go=function(){who=g;if(g>=0){im.src='../art/pal'+(g+1)+'.webp';b.setAttribute('aria-label',NAME[g]+'，點一下換一段對話');B.classList.remove('off')}
+ var go=function(){who=g;if(g>=0){im.src='../art/pal'+(g+1)+'.webp';B.style.setProperty('--pw',PW[g]);b.setAttribute('aria-label',NAME[g]+'，點一下換一段對話');B.classList.remove('off')}
   s[2].forEach(function(l,i){tm.push(setTimeout(function(){line(l[0],l[1],l[2])},900+i*3900),setTimeout(function(){y.classList.add('hush')},900+i*3900+3300))});if(s[2][s[2].length-1][2])tm.push(setTimeout(function(){acts(0)},900+s[2].length*3900+600))};
  if(who===g&&!B.classList.contains('off')||g<0&&who<0)return go();B.classList.add('off');tm.push(setTimeout(go,650))}
 b.onclick=function(){play(true)};
@@ -443,7 +469,7 @@ setInterval(function(){if(document.hidden)return;if(busy()){if(!hid){hid=true;st
 try{D=JSON.parse(localStorage.getItem('buy_g')||'null')}catch(e){}
 draw();
 function load(){return fetch(API,{method:'POST',body:'{"op":"list"}',referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(r){if(!r.g)throw 0;D=r.g;try{localStorage.setItem('buy_g',JSON.stringify(D))}catch(e){}draw()}).catch(function(){if(!D){X.textContent='';var b=el('p','note','清單讀不出來，請重新整理一次。');X.append(b);TG.append(b.cloneNode(true))}})}
-fetch('pic/list.json').then(function(r){return r.json()}).then(function(r){P=r;draw()}).catch(function(){});
+fetch('pic/list.json').then(function(r){return r.json()}).then(function(r){var n=Date.now(),U=r.until||{};delete r.until;Object.keys(r).forEach(function(k){var q=r[k],f=function(x){return !U[x]||new Date(U[x])>n};q.w=(q.w||[]).filter(f);if(q.p&&!f(q.p))q.p=q.w[0]||''});P=r;draw()}).catch(function(){});
 load();var seen=Date.now();
 setInterval(function(){document.querySelectorAll('.cd b').forEach(function(b){b.textContent=left(+b.dataset.e)})},1000);
 setInterval(function(){var n=Date.now(),due=D&&D.some(function(o){var t=start(o);return t>seen-9e4&&t<=n});if(due||n-seen>6e5){seen=n;load()}else draw()},60000);
