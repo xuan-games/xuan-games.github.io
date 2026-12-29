@@ -17,8 +17,8 @@
 body{margin:0;color:var(--ink);background:var(--deep);font:16px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
 h2,h3,.i{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-main{position:relative;max-width:720px;margin:-7% auto 0;padding:0 16px 48px}
-@media(min-width:720px){main{margin-top:-60px}}
+main{position:relative;max-width:720px;margin:-2% auto 0;padding:0 16px 48px}
+@media(min-width:1000px){main{max-width:none;margin:0 0 0 var(--sw);padding:44px max(28px,calc((100vw - var(--sw) - 660px)/2)) 60px}}
 h2{font-size:23px;font-weight:900;letter-spacing:.06em;margin:38px 0 14px;display:flex;align-items:center;gap:14px}
 h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffc46b88,transparent)}
 .g{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
@@ -55,7 +55,7 @@ function md(d){var p=d.split('-'),w=new Date(d+'T12:00:00+08:00').getDay();retur
 function day(ms){return Math.floor((ms+288e5)/864e5)}
 function when(o){if(!o.e)return null;var n=day(at(o.e,o.t))-day(Date.now()),b=el('b',0,n<=0?'今天 '+(o.t||'23:59')+' 收單':n===1?'明天收單':'剩 '+n+' 天');var s=el('span');s.append(md(o.e)+' ',b);if(n<=0)s.replaceChildren(b);return s}
 function card(o){
- var go=o.h,a=el(go?'a':'div','c'),m=el('span'),d=el('span','d');
+ var go=o.l?o.h:o.u,a=el(go?'a':'div','c'),m=el('span'),d=el('span','d');
  if(go)a.href=o.l?'../shop/?to='+encodeURIComponent(o.c):o.u;
  var i=el('span','i'+(go?'':' off'),Array.from(o.n)[0]);i.setAttribute('aria-hidden','true');
  m.append(el('h3',0,o.n));if(o.d)d.append(o.d);var w=when(o);if(w){if(o.d)d.append(el('br'));d.append(w)}
@@ -63,19 +63,22 @@ function card(o){
 var LK='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="7.5" rx="1.8" fill="currentColor"/></svg>';
 function tag(o,go){var g=el('span','go'+(go?(o.l?' k':''):' n'),go?(o.l?'進去':'去下單'):'連結準備中');if(go&&o.l)g.insertAdjacentHTML('afterbegin',LK);return g}
 function sec(t,L,note){if(!L.length)return;X.append(el('h2',0,t));var g=el('div','g');L.forEach(function(o){g.append(card(o))});X.append(g);if(note)X.append(el('p','note',note))}
+function start(o){return o.s&&!o.p?new Date(o.s+'T'+(o.a||'00:00')+':00+08:00').getTime():0}
 function draw(){
- if(!D)return;var now=Date.now(),L=D.filter(function(o){return !o.e||at(o.e,o.t)>now}),st=function(o){return o.s?new Date(o.s+'T00:00:00+08:00').getTime():0};
+ if(!D)return;var now=Date.now(),L=D.filter(function(o){return !o.e||at(o.e,o.t)>now}),st=start;
  var on=L.filter(function(o){return st(o)<=now}),by=function(a,b){return (at(a.e,a.t)||9e15)-(at(b.e,b.t)||9e15)};
  X.textContent='';
  var T=on.filter(function(o){return o.k!=='好賣家'}).sort(by),lock=function(l){return l.some(function(o){return o.l&&o.h})?'有鎖頭的是社群成員專屬，第一次用 LINE 登入確認，之後直接進去。':''};
  sec('正在開團',T,lock(T));var H=on.filter(function(o){return o.k==='好賣家'});sec('好賣家賣場',H,lock(H));
  var N=L.filter(function(o){return st(o)>now}).sort(function(a,b){return st(a)-st(b)}).slice(0,10);
- if(N.length){X.append(el('h2',0,'即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');var m=el('span');m.append(el('b',0,o.n));if(o.d)m.append(el('small',0,o.d));l.append(m,el('time',0,o.s===o.e?md(o.s)+' 一天':md(o.s)+' 起'));u.append(l)});X.append(u)}
+ if(N.length){X.append(el('h2',0,'即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');var m=el('span');m.append(el('b',0,o.n));if(o.d)m.append(el('small',0,o.d));l.append(m,el('time',0,o.s===o.e?md(o.s)+' 一天':md(o.s)+(o.a?' '+o.a:'')+' 起'));u.append(l)});X.append(u)}
  if(!T.length&&!H.length&&!N.length)X.append(el('p','note','目前沒有開團，之後再來看看。'))}
 try{D=JSON.parse(localStorage.getItem('buy_g')||'null')}catch(e){}
 draw();
-fetch(API,{method:'POST',body:'{"op":"list"}',referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(r){if(!r.g)throw 0;D=r.g;try{localStorage.setItem('buy_g',JSON.stringify(D))}catch(e){}draw()}).catch(function(){if(!D){X.textContent='';var b=el('p','note','清單讀不出來，請重新整理一次。');X.append(b)}});
-setInterval(draw,60000);
+function load(){return fetch(API,{method:'POST',body:'{"op":"list"}',referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(r){if(!r.g)throw 0;D=r.g;try{localStorage.setItem('buy_g',JSON.stringify(D))}catch(e){}draw()}).catch(function(){if(!D){X.textContent='';var b=el('p','note','清單讀不出來，請重新整理一次。');X.append(b)}})}
+load();var seen=Date.now();
+setInterval(function(){var n=Date.now(),due=D&&D.some(function(o){var t=start(o);return t>seen-9e4&&t<=n});if(due||n-seen>6e5){seen=n;load()}else draw()},60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-seen>12e4){seen=Date.now();load()}});
 })();
 </script>
 <script src="../art/scene.js"></script>
