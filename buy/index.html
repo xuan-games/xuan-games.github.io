@@ -280,7 +280,7 @@ X.textContent='';
  if(!T.length&&!H.length&&!N.length)X.append(el('p','note','目前沒有開團，之後再來看看。'))}
 // 小店對話：跟著火車進出和媽媽小孩的動作換一段，約 20 秒一次。要改台詞改這裡就好
 // [動作, 客人, [[誰, 台詞]…]]　動作：0 火車進站、小孩拿著書面向我們；1 媽媽指著櫥窗；2 都可以　客人：0 店長姊姊 1 列車長 2 小紅帽 3 雪精靈 4 外婆（媽媽的媽媽） 5 郵差 6 烤地瓜伯伯 7 小貓（只會喵）　列車長只在火車進站時出現。誰：k 小孩 m 媽媽 p 客人。台詞後面可再加姿勢：1 小孩貼耳說 2 媽媽貼耳說 3 眼眶泛淚 4 抱抱 5 媽媽背影看小孩玩雪
-// 第四格可填日期 '2026-12-30'：到了那天才會出現，而且當天打開先播，之後混進平常的對話
+// 第四格可填日期 '2026-12-30'：到了那天才會出現，而且當天打開先播，之後混進平常的對話。第五格填 1＝只在那天出現（節日、年底這種過了就不對的話）
 var NAME=['店長姊姊','列車長','小紅帽','雪精靈','外婆','郵差','烤地瓜伯伯','小貓'],SC=[
  [0,0,[['k','媽媽你看，我選了這本！'],['m','好，睡前我們一起讀。'],['p','慢慢挑，不急喔。']]],
  [0,1,[['k','火車到站了！'],['p','小心腳步，慢慢走。'],['m','來，牽好媽媽的手。']]],
@@ -435,7 +435,10 @@ var NAME=['店長姊姊','列車長','小紅帽','雪精靈','外婆','郵差','
  [2,7,[['p','喵。'],['k','牠說牠也想要抱抱。'],['m','是你想要吧？']],'2026-12-30'],
  [2,7,[['k','貓咪，你的媽媽呢？'],['p','喵。'],['k','那我的媽媽，借你一下下。']]],
  [2,7,[['p','喵～'],['m','今天也辛苦你了。'],['k','牠哪有辛苦，牠在睡覺！']]],
- [2,7,[['k','圍巾是誰幫你圍的？'],['p','喵。'],['m','一定是很愛牠的人。']]]];
+ [2,7,[['k','圍巾是誰幫你圍的？'],['p','喵。'],['m','一定是很愛牠的人。']]],
+ [2,2,[['p','明天就是今年最後一天了。'],['k','那今年要去哪裡？'],['m','（住進我們心裡了。）']],'2026-12-30',1],
+ [2,0,[['p','今年有什麼沒做完嗎？'],['m','很多。可是都有好好愛。'],['p','那就是滿分的一年。']],'2026-12-30',1],
+ [2,-1,[['k','媽媽，今年你有哭哭嗎？',1],['m','有幾次。',3],['k','那明年我每次都抱你。',4]],'2026-12-30',1]];
 // 夾雜開團小提醒的機率（0.25＝大約四段有一段，其他都是聊天和雞湯）
 var AD=.25;
 (function(){
@@ -454,7 +457,7 @@ function soon(){var n=Date.now(),R=function(a){return a[Math.floor(Math.random()
  if(K.length){var k=R(K);X.push([0,['m',k[0].n+'有折扣碼嗎？'],['p','有，結帳記得輸入 '+k[1]+'。']],[0,['p',k[0].n+'記得輸入 '+k[1]+' 喔。'],['m','好險有問你。']])}
  if(I.length){var i=R(I);X.push([0,['m','最近有開什麼團？'],['p',i[0].n+'，'+i[1]+'。'],['m','好，我來看看。']])}
  if(!X.length)return null;var x=R(X);return [pose,x[0],x.slice(1)]}
-function play(same){stop();at0=Date.now();var td=new Date(at0+288e5).toISOString().slice(0,10),ok=function(x){return !(x[3]>td)&&(x[0]===pose||x[0]===2)&&(same?x[1]===who:x[1]<0||x[1]!==who)},A=SC.filter(function(x){return ok(x)&&used.indexOf(x)<0}),N=same?[]:SC.filter(function(x){return x[3]===td&&(x[0]===pose||x[0]===2)&&used.indexOf(x)<0}),s=N[0];if(s)used.push(s);else s=!same&&Math.random()<AD&&soon();
+function play(same){stop();at0=Date.now();var td=new Date(at0+288e5).toISOString().slice(0,10),ok=function(x){return !(x[3]>td)&&!(x[4]&&x[3]<td)&&(x[0]===pose||x[0]===2)&&(same?x[1]===who:x[1]<0||x[1]!==who)},A=SC.filter(function(x){return ok(x)&&used.indexOf(x)<0}),N=same?[]:SC.filter(function(x){return x[3]===td&&(x[0]===pose||x[0]===2)&&used.indexOf(x)<0}),s=N[0];if(s)used.push(s);else s=!same&&Math.random()<AD&&soon();
  if(!A.length){used=SC.filter(function(x){return x[3]===td});A=SC.filter(ok)}
  if(!s&&!A.length)return same?play():0;
  if(!s){s=A[Math.floor(Math.random()*A.length)];used.push(s)}
