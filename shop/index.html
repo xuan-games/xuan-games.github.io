@@ -8,6 +8,11 @@
 <title>揪團大作戰｜社群賣場</title>
 <meta property="og:title" content="揪團大作戰｜社群賣場">
 <meta property="og:description" content="社群成員專屬，點進來直接逛">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../art/scene.css">
+<meta name="theme-color" content="#141a42">
+<meta property="og:image" content="https://xuan-games.github.io/art/cover.jpg">
 <style>
 :root{color-scheme:light;--ink:#4a2c2a;--mute:#8a6a62;--red:#e0453a;--cream:#fff8ec;--green:#06a94d;--gold:#f6b93b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -35,26 +40,30 @@ section{display:none}section.v{display:block}
 .lan{animation:sw 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.l2{animation-delay:-1.4s}
 @keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){.lan,#dot{animation-duration:0s}}
+/* 雪夜小店風格 */
+:root{color-scheme:dark;--ink:#fdf3e1;--mute:#bfc0e2;--gold:#ffc46b}
+body,body.on{background:#141a42}
+.on main{display:block}main{position:relative;padding:0 16px 40px;margin:-14% auto 0}
+.sc,.bk{display:none}.on .sc,.on .bk{display:block}.on .sc{max-width:520px}@media(min-width:520px){main{margin-top:-90px}}
+.card{background:linear-gradient(165deg,#343c7af2,#20275af2);border:1px solid #ffc46b55;border-radius:20px;box-shadow:0 18px 46px #070a22aa,inset 0 1px #ffffff26}
+h1{font:900 24px/1.4 "Noto Serif TC","Songti TC",serif}
+button,.btn{border:0;border-radius:99px;box-shadow:0 6px 18px #070a2266;font-weight:700}button:active,.btn:active{transform:scale(.98);box-shadow:none}
+#go,a.btn{background:#06a94d;color:#fff}#nb,#retry{background:linear-gradient(#ffdc97,#ffb655);color:#46200b}
+.w{background:#141a4299;color:var(--gold);box-shadow:inset 0 0 0 1px #ffc46b80}
+.lk{background:none;box-shadow:none;color:var(--mute)}
+input{background:#12173c;color:var(--ink);border:1px solid #8d92d699;border-radius:12px}input::placeholder{color:#9296c4}
+.tip{background:#ffc46b1f;border:1px solid #ffc46b40;font-weight:400}.tip b{color:var(--gold)}.msg{color:#ffb09a}
+#dot{border-color:#ffc46b33;border-top-color:var(--gold)}
 </style>
 </head>
 <body>
 <div id="dot" role="status" aria-label="讀取中"></div>
+<div class="bk" aria-hidden="true"></div>
+<div class="sc" aria-hidden="true"><img class="bg" src="../art/scene.webp" alt="" width="800" height="1000"><img class="tr" src="../art/train.webp" alt="" width="270" height="330"></div>
 <main>
-<svg class="art" viewBox="0 0 400 210" aria-hidden="true" stroke="#4a2c2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<rect x="66" y="78" width="268" height="140" fill="#fffdf7"/>
-<rect x="92" y="116" width="92" height="70" rx="8" fill="#bfe6ef"/><path d="M92 158h92" fill="none"/>
-<rect x="104" y="136" width="13" height="22" fill="#e0453a"/><rect x="117" y="130" width="12" height="28" fill="#f6b93b"/><rect x="129" y="138" width="14" height="20" fill="#5aa9d6"/><circle cx="162" cy="148" r="10" fill="#f59bb0"/>
-<path d="M216 218v-92q0-12 12-12h64q12 0 12 12v92" fill="#c98046"/><circle cx="292" cy="170" r="4" fill="#f6b93b"/>
-<circle cx="260" cy="156" r="25" fill="#e8b27a"/><circle cx="241" cy="135" r="9" fill="#e8b27a"/><circle cx="279" cy="135" r="9" fill="#e8b27a"/><ellipse cx="260" cy="164" rx="12" ry="9" fill="#fff1dc" stroke-width="3"/><path d="M256 161h8l-4 4z" fill="#4a2c2a" stroke-width="2"/><path d="M250 150v1M270 150v1" stroke-width="6"/><path d="M233 218q2-36 27-36t27 36z" fill="#e0453a"/>
-<path d="M50 48h300l16 44H34z" fill="#fff"/><path d="M50 48h43l-10 44H34zM136 48h42l-2 44h-47zM222 48h43l6 44h-47zM307 48h43l16 44h-48z" fill="#e0453a" stroke="none"/><path d="M50 48h300l16 44H34z" fill="none"/>
-<path d="M34 92q0 16 24 16t24-16q0 16 24 16t23-16q0 16 24 16t23-16q0 16 24 16t24-16q0 16 24 16t23-16q0 16 24 16t23-16q0 16 24 16t24-16" fill="#fff"/>
-<rect x="112" y="14" width="176" height="40" rx="14" fill="#f6b93b"/><text x="200" y="42" text-anchor="middle" font-size="23" font-weight="900" fill="#4a2c2a" stroke="none" font-family="PingFang TC,Microsoft JhengHei,sans-serif">揪團大作戰</text>
-<g class="lan"><path d="M26 96v14" fill="none"/><ellipse cx="26" cy="126" rx="18" ry="16" fill="#e0453a"/><path d="M18 142h16M26 142v14" stroke="#f6b93b"/></g>
-<g class="lan l2"><path d="M374 96v14" fill="none"/><ellipse cx="374" cy="126" rx="18" ry="16" fill="#e0453a"/><path d="M366 142h16M374 142v14" stroke="#f6b93b"/></g>
-</svg>
 <div class="card">
 <section id="login"><h1>社群成員專屬</h1><p class="c">第一次用 LINE 登入一下，<br>之後點連結就直接進去。</p><p class="msg c" id="lm"></p><button id="go">用 LINE 登入</button><p class="s c" style="margin:0">只會看到你的 LINE 名稱和頭貼</p></section>
-<section id="nick"><h1>你在社群叫什麼名字？</h1><form id="nf"><label for="n">你在「揪團大作戰」的暱稱</label><input id="n" maxlength="40" autocomplete="off" placeholder="例：台中西屯-小花" required><p class="msg" id="nm"></p><div class="tip">📝 等等下單時，<b>下單備註</b>也寫你自己在社群的暱稱，訂單有問題才找得到你。</div><button id="nb">進去逛逛</button></form></section>
+<section id="nick"><h1>你在社群叫什麼名字？</h1><form id="nf"><label for="n">你在「揪團大作戰」的暱稱</label><input id="n" maxlength="40" autocomplete="off" placeholder="例：台中西屯-小花" required><p class="msg" id="nm"></p><div class="tip">等等下單時，<b>下單備註</b>也寫你自己在社群的暱稱，訂單有問題才找得到你。</div><button id="nb">進去逛逛</button></form></section>
 <section id="no"><h1>你還不是社群成員，<br>歡迎加入！</h1><p class="c">社群裡找不到「<b id="who"></b>」</p><p class="msg c" id="like"></p><a class="btn" href="https://line.me/ti/g2/OM1XPy_mcTFdxl2lrcVuv8QmyvVraOWcujFzJw">加入社群</a><ol><li>暱稱取「縣市＋區域－名字」<br>例：台中西屯-小花</li><li>加入後回來按下面的按鈕</li></ol><p class="msg" id="wm"></p><button class="w" id="again">我已經加入了，再查一次</button><button class="lk" id="edit">暱稱打錯了，重新填</button></section>
 <section id="bad"><h1>連線不太順</h1><p class="c">等一下再試一次就好。</p><button id="retry">再試一次</button></section>
 <p class="c" style="margin:4px 0 0"><a href="../buy/" style="color:var(--mute);display:inline-block;padding:8px">回開團首頁</a></p>
@@ -100,5 +109,6 @@ run({op:'go'});
 addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 })();
 </script>
+<script src="../art/scene.js"></script>
 </body>
 </html>

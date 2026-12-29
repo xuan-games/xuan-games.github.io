@@ -6,51 +6,43 @@
 <title>揪團大作戰｜現在開什麼團</title>
 <meta property="og:title" content="揪團大作戰｜現在開什麼團">
 <meta property="og:description" content="所有團購、賣場、小遊戲，一個入口全都有">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../art/scene.css">
+<meta name="theme-color" content="#141a42">
+<meta property="og:image" content="https://xuan-games.github.io/art/cover.jpg">
 <style>
-:root{color-scheme:light;--ink:#4a2c2a;--mute:#80594c;--red:#d23c30;--cream:#fff8ec;--gold:#f6b93b;--green:#0a8a45}
+:root{color-scheme:dark;--ink:#fdf3e1;--mute:#bfc0e2;--amber:#ffc46b;--deep:#141a42}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:var(--ink);font:16px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:#ffe9cf radial-gradient(#fff6e6 2.5px,transparent 3px) 0 0/26px 26px;overflow-x:clip}
-h1,h2,h3{font-family:"Huninn","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:400;margin:0}
-main{max-width:720px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px 36px}
-.art{display:block;width:min(100%,400px);margin:0 auto -20px}
-.top{position:relative;background:var(--cream);border:3px solid var(--ink);border-radius:24px;padding:20px 18px 16px;box-shadow:0 5px 0 var(--ink);text-align:center}
-h1{font-size:28px;line-height:1.3}.top p{margin:4px 0 0;color:var(--mute)}
-h2{font-size:25px;margin:30px 0 10px}
+body{margin:0;color:var(--ink);background:var(--deep);font:16px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+h2,h3,.i{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{position:relative;max-width:720px;margin:-7% auto 0;padding:0 16px 48px}
+@media(min-width:720px){main{margin-top:-60px}}
+h2{font-size:23px;font-weight:900;letter-spacing:.06em;margin:38px 0 14px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffc46b88,transparent)}
 .g{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.c{display:grid;grid-template-columns:58px 1fr auto;gap:0 12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px;color:inherit;text-decoration:none;box-shadow:0 4px 0 var(--ink)}
-a.c:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.i{width:58px;height:58px;border-radius:50%;background:#ffe7a8;display:grid;place-items:center;font-size:31px}
-a.c:hover .i{animation:w .5s}@keyframes w{30%{transform:rotate(-10deg)}70%{transform:rotate(10deg)}}
-h3{font-size:20px;line-height:1.3;overflow-wrap:anywhere}.d{font-size:14.5px;color:var(--mute);line-height:1.45}.d b{color:var(--red)}
-.go{font-weight:800;font-size:15px;color:#fff;background:var(--red);border-radius:12px;padding:7px 11px;white-space:nowrap}.go.k{background:var(--ink)}.go.n{background:none;color:var(--mute);padding:0;font-weight:600;font-size:14px}
-.game{grid-template-columns:58px 1fr auto;background:#1c6b52;color:#fff;margin-top:16px}.game .d{color:#d6eee3}.game .i{background:#0d4f3b;animation:b 2.6s ease-in-out infinite}.game .go{background:var(--gold);color:var(--ink)}
-@keyframes b{50%{transform:translateY(-4px) rotate(8deg)}}
-ul{list-style:none;margin:0;padding:4px 14px;background:var(--cream);border:3px solid var(--ink);border-radius:20px}
-li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:2px dashed #ecd3b4}li:last-child{border:0}li span:nth-child(2){flex:1;font-weight:700}li time{color:var(--mute);font-size:15px;white-space:nowrap}
-.note{font-size:14.5px;color:var(--mute);margin:10px 4px 0}.ft{text-align:center;margin-top:30px}.ft a{color:var(--ink);font-weight:700;display:inline-block;padding:10px}
-.sk{height:88px;border-radius:20px;background:#fff8;border:3px solid #e8cfb0}
-.lan{animation:sw 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.l2{animation-delay:-1.4s}@keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.c{display:grid;grid-template-columns:50px 1fr auto;gap:0 14px;align-items:center;padding:14px;border-radius:16px;color:inherit;text-decoration:none;background:linear-gradient(160deg,#343c7ad9,#232a5fd9);border:1px solid #8d92d640;box-shadow:0 10px 26px #0a0d2a66,inset 0 1px #ffffff1f;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.c:hover{border-color:#ffc46b99;box-shadow:0 12px 30px #0a0d2a88,0 0 26px #ffb35a33,inset 0 1px #ffffff1f;transform:translateY(-2px)}a.c:active{transform:scale(.985)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:12px}
+.i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:900;color:#5b1d10;background:radial-gradient(circle at 50% 42%,#fff0c4,#ffc163 48%,#ee7f3d 88%);box-shadow:0 0 20px #ff9d4a66}
+.i.off{color:#d9daf5;background:radial-gradient(circle at 50% 40%,#6a70b4,#444a8c);box-shadow:none}
+h3{font-size:19px;font-weight:900;line-height:1.35;margin:0;overflow-wrap:anywhere}.d{display:block;font-size:14.5px;line-height:1.5;color:var(--mute)}.d b{color:var(--amber);font-weight:600}
+.go{font-weight:700;font-size:15px;color:#46200b;background:linear-gradient(#ffdc97,#ffb655);border-radius:99px;padding:8px 14px;white-space:nowrap;box-shadow:0 2px 12px #ff9d4a40}
+.go.k{color:var(--amber);background:#141a4299;box-shadow:inset 0 0 0 1px #ffc46b80}.go.k svg{width:12px;height:14px;margin-right:5px;vertical-align:-1.5px}.go.n{background:none;box-shadow:none;color:var(--mute);padding:0;font-weight:400;font-size:14px}
+ul{list-style:none;margin:0;padding:4px 18px;border-radius:16px;background:#1b2152b3;border:1px solid #8d92d633}
+li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid #8d92d62e}li:last-child{border:0}li span{flex:1}li b{font-weight:600}li small{font-size:14.5px;color:var(--mute);margin-left:8px}time{color:var(--amber);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14.5px;color:var(--mute);margin:12px 4px 0}.ft{text-align:center;margin-top:36px}.ft a{color:var(--amber);display:inline-block;padding:12px;text-underline-offset:5px}
+.sk{height:80px;border-radius:16px;background:#2b326c99}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body><main>
-<svg class="art" viewBox="0 0 400 210" aria-hidden="true" stroke="#4a2c2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<rect x="66" y="78" width="268" height="140" fill="#fffdf7"/>
-<rect x="92" y="116" width="92" height="70" rx="8" fill="#bfe6ef"/><path d="M92 158h92" fill="none"/>
-<rect x="104" y="136" width="13" height="22" fill="#e0453a"/><rect x="117" y="130" width="12" height="28" fill="#f6b93b"/><rect x="129" y="138" width="14" height="20" fill="#5aa9d6"/><circle cx="162" cy="148" r="10" fill="#f59bb0"/>
-<path d="M216 218v-92q0-12 12-12h64q12 0 12 12v92" fill="#c98046"/><circle cx="292" cy="170" r="4" fill="#f6b93b"/>
-<circle cx="260" cy="156" r="25" fill="#e8b27a"/><circle cx="241" cy="135" r="9" fill="#e8b27a"/><circle cx="279" cy="135" r="9" fill="#e8b27a"/><ellipse cx="260" cy="164" rx="12" ry="9" fill="#fff1dc" stroke-width="3"/><path d="M256 161h8l-4 4z" fill="#4a2c2a" stroke-width="2"/><path d="M250 150v1M270 150v1" stroke-width="6"/><path d="M233 218q2-36 27-36t27 36z" fill="#e0453a"/>
-<path d="M50 48h300l16 44H34z" fill="#fff"/><path d="M50 48h43l-10 44H34zM136 48h42l-2 44h-47zM222 48h43l6 44h-47zM307 48h43l16 44h-48z" fill="#e0453a" stroke="none"/><path d="M50 48h300l16 44H34z" fill="none"/>
-<path d="M34 92q0 16 24 16t24-16q0 16 24 16t23-16q0 16 24 16t23-16q0 16 24 16t24-16q0 16 24 16t23-16q0 16 24 16t23-16q0 16 24 16t24-16" fill="#fff"/>
-<rect x="112" y="14" width="176" height="40" rx="14" fill="#f6b93b"/><text x="200" y="42" text-anchor="middle" font-size="23" font-weight="900" fill="#4a2c2a" stroke="none" font-family="PingFang TC,Microsoft JhengHei,sans-serif">揪團大作戰</text>
-<g class="lan"><path d="M26 96v14" fill="none"/><ellipse cx="26" cy="126" rx="18" ry="16" fill="#e0453a"/><path d="M18 142h16M26 142v14" stroke="#f6b93b"/></g>
-<g class="lan l2"><path d="M374 96v14" fill="none"/><ellipse cx="374" cy="126" rx="18" ry="16" fill="#e0453a"/><path d="M366 142h16M374 142v14" stroke="#f6b93b"/></g>
-</svg>
-<header class="top"><h1>現在開什麼團？</h1><p>點一下就到下單的地方</p></header>
-<a class="c game" href="../"><span class="i" aria-hidden="true">🎲</span><span><h3>過年遊戲大廳</h3><span class="d">開房間，用自己的手機一起玩</span></span><span class="go">去玩</span></a>
+<body>
+<div class="bk" aria-hidden="true"></div>
+<div class="sc" aria-hidden="true"><img class="bg" src="../art/scene.webp" alt="" width="800" height="1000"><img class="tr" src="../art/train.webp" alt="" width="270" height="330"></div>
+<main>
+<h1 class="vh">揪團大作戰，現在開什麼團</h1>
+<a class="c" href="../"><span class="i" aria-hidden="true">玩</span><span><h3>過年遊戲大廳</h3><span class="d">開房間，用自己的手機一起玩</span></span><span class="go">去玩</span></a>
 <div id="x"><h2>正在開團</h2><div class="g"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
 <p class="ft"><a href="https://line.me/ti/g2/OM1XPy_mcTFdxl2lrcVuv8QmyvVraOWcujFzJw">加入揪團大作戰 LINE 社群</a></p>
 </main>
@@ -65,18 +57,20 @@ function when(o){if(!o.e)return null;var n=day(at(o.e,o.t))-day(Date.now()),b=el
 function card(o){
  var go=o.h,a=el(go?'a':'div','c'),m=el('span'),d=el('span','d');
  if(go)a.href=o.l?'../shop/?to='+encodeURIComponent(o.c):o.u;
- var i=el('span','i',o.i||'🎁');i.setAttribute('aria-hidden','true');
+ var i=el('span','i'+(go?'':' off'),Array.from(o.n)[0]);i.setAttribute('aria-hidden','true');
  m.append(el('h3',0,o.n));if(o.d)d.append(o.d);var w=when(o);if(w){if(o.d)d.append(el('br'));d.append(w)}
- m.append(d);a.append(i,m,el('span','go'+(go?(o.l?' k':''):' n'),go?(o.l?'🔒 進去':'去下單'):'連結準備中'));return a}
+ m.append(d);a.append(i,m,tag(o,go));return a}
+var LK='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="7.5" rx="1.8" fill="currentColor"/></svg>';
+function tag(o,go){var g=el('span','go'+(go?(o.l?' k':''):' n'),go?(o.l?'進去':'去下單'):'連結準備中');if(go&&o.l)g.insertAdjacentHTML('afterbegin',LK);return g}
 function sec(t,L,note){if(!L.length)return;X.append(el('h2',0,t));var g=el('div','g');L.forEach(function(o){g.append(card(o))});X.append(g);if(note)X.append(el('p','note',note))}
 function draw(){
  if(!D)return;var now=Date.now(),L=D.filter(function(o){return !o.e||at(o.e,o.t)>now}),st=function(o){return o.s?new Date(o.s+'T00:00:00+08:00').getTime():0};
  var on=L.filter(function(o){return st(o)<=now}),by=function(a,b){return (at(a.e,a.t)||9e15)-(at(b.e,b.t)||9e15)};
  X.textContent='';
- var T=on.filter(function(o){return o.k!=='好賣家'}).sort(by),lock=function(l){return l.some(function(o){return o.l&&o.h})?'🔒 是社群成員專屬，第一次用 LINE 登入確認，之後直接進去。':''};
+ var T=on.filter(function(o){return o.k!=='好賣家'}).sort(by),lock=function(l){return l.some(function(o){return o.l&&o.h})?'有鎖頭的是社群成員專屬，第一次用 LINE 登入確認，之後直接進去。':''};
  sec('正在開團',T,lock(T));var H=on.filter(function(o){return o.k==='好賣家'});sec('好賣家賣場',H,lock(H));
  var N=L.filter(function(o){return st(o)>now}).sort(function(a,b){return st(a)-st(b)}).slice(0,10);
- if(N.length){X.append(el('h2',0,'即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');l.append(el('span',0,o.i||'🎁'),el('span',0,o.n+(o.d?'｜'+o.d:'')),el('time',0,o.s===o.e?md(o.s)+' 一天':md(o.s)+' 起'));u.append(l)});X.append(u)}
+ if(N.length){X.append(el('h2',0,'即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');var m=el('span');m.append(el('b',0,o.n));if(o.d)m.append(el('small',0,o.d));l.append(m,el('time',0,o.s===o.e?md(o.s)+' 一天':md(o.s)+' 起'));u.append(l)});X.append(u)}
  if(!T.length&&!H.length&&!N.length)X.append(el('p','note','目前沒有開團，之後再來看看。'))}
 try{D=JSON.parse(localStorage.getItem('buy_g')||'null')}catch(e){}
 draw();
@@ -84,4 +78,5 @@ fetch(API,{method:'POST',body:'{"op":"list"}',referrerPolicy:'no-referrer'}).the
 setInterval(draw,60000);
 })();
 </script>
+<script src="../art/scene.js"></script>
 </body></html>

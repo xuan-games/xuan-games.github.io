@@ -1,0 +1,11 @@
+/* 雪夜小店：/buy/ 和 /shop/ 共用。火車、雪、燈光都在 scene.js */
+.sc{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:4/5;overflow:hidden;background:#1a2050;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+.sc img{position:absolute;display:block}.sc .bg{inset:0;width:100%;height:100%}
+.sc .tr{left:0;top:57%;width:33.75%;transform-origin:-25.93% 66.67%;transform:scale(0);will-change:transform}
+.sc canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sc i{position:absolute;width:13%;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;border-radius:50%;background:radial-gradient(closest-side,#ff8a3dbb,#ff5a2a33 45%,transparent 70%);mix-blend-mode:screen;animation:gl 4.2s ease-in-out infinite}
+.sc i.w{width:46%;aspect-ratio:1.5;margin:-15% 0 0 -23%;border-radius:0;background:radial-gradient(closest-side,#ffb35a4d,#ffb35a1f 55%,#ffb35a00);animation-duration:6s}
+@keyframes gl{0%,100%{opacity:.35}45%{opacity:.95}60%{opacity:.7}}
+.bk{position:fixed;inset:-40px;z-index:-1;background:#141a42 linear-gradient(#1c2355,#141a42 70%)}
+@media(min-width:760px){.sc{-webkit-mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,transparent,#000 14% 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask-composite:intersect}}
+@media(prefers-reduced-motion:reduce){.sc i{animation:none;opacity:.6}.sc .tr{transform:scale(1)}}
