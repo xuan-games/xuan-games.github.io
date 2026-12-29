@@ -28,6 +28,7 @@ a.c:hover{border-color:#ffc46b99;box-shadow:0 12px 30px #0a0d2a88,0 0 26px #ffb3
 .i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:900;color:#5b1d10;background:radial-gradient(circle at 50% 42%,#fff0c4,#ffc163 48%,#ee7f3d 88%);box-shadow:0 0 20px #ff9d4a66}
 .i.off{color:#d9daf5;background:radial-gradient(circle at 50% 40%,#6a70b4,#444a8c);box-shadow:none}
 h3{font-size:19px;font-weight:900;line-height:1.35;margin:0;overflow-wrap:anywhere}.d{display:block;font-size:14.5px;line-height:1.5;color:var(--mute)}.d b{color:var(--amber);font-weight:600;white-space:nowrap}
+.big{grid-column:1/-1}.pt{grid-column:1/-1;display:grid;gap:9px;margin-top:14px;padding-top:14px;border-top:1px solid #8d92d640;font-size:15px;line-height:1.5;color:var(--mute)}.pt span{position:relative;padding-left:18px}.pt span::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:radial-gradient(#fff0c4,#ff9d4a);box-shadow:0 0 8px #ff9d4a}.pt b{color:var(--ink);font-weight:700;margin-right:10px}
 .go{font-weight:700;font-size:15px;color:#46200b;background:linear-gradient(#ffdc97,#ffb655);border-radius:99px;padding:8px 14px;white-space:nowrap;box-shadow:0 2px 12px #ff9d4a40}
 .go.k{color:var(--amber);background:#141a4299;box-shadow:inset 0 0 0 1px #ffc46b80}.go.k svg{width:12px;height:14px;margin-right:5px;vertical-align:-1.5px}.go.n{background:none;box-shadow:none;color:var(--mute);padding:0;font-weight:400;font-size:14px}
 ul{list-style:none;margin:0;padding:4px 18px;border-radius:16px;background:#1b2152b3;border:1px solid #8d92d633}
@@ -58,8 +59,8 @@ function card(o){
  var go=o.l?o.h:o.u,a=el(go?'a':'div','c'),m=el('span'),d=el('span','d');
  if(go)a.href=o.l?'../shop/?to='+encodeURIComponent(o.c):o.u;
  var i=el('span','i'+(go?'':' off'),Array.from(o.n)[0]);i.setAttribute('aria-hidden','true');
- m.append(el('h3',0,o.n));if(o.d)d.append(o.d);var w=when(o);if(w){if(o.d)d.append(el('br'));d.append(w)}
- m.append(d);a.append(i,m,tag(o,go));return a}
+ m.append(el('h3',0,o.n));var pt=(o.d||'').split('\n');o={c:o.c,k:o.k,n:o.n,d:pt.shift(),s:o.s,e:o.e,t:o.t,l:o.l,h:o.h,u:o.u};if(o.d)d.append(o.d);var w=when(o);if(w){if(o.d)d.append(el('br'));d.append(w)}
+ m.append(d);a.append(i,m,tag(o,go));if(pt.length){a.className+=' big';var u=el('span','pt');pt.forEach(function(x){var p=x.split('｜'),l=el('span');l.append(el('b',0,p[0]));if(p[1])l.append(p.slice(1).join('｜'));u.append(l)});a.append(u)}return a}
 var LK='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="7.5" rx="1.8" fill="currentColor"/></svg>';
 function tag(o,go){var g=el('span','go'+(go?(o.l?' k':''):' n'),go?(o.l?'進去':'去下單'):'連結準備中');if(go&&o.l)g.insertAdjacentHTML('afterbegin',LK);return g}
 function sec(t,L,note){if(!L.length)return;X.append(el('h2',0,t));var g=el('div','g');L.forEach(function(o){g.append(card(o))});X.append(g);if(note)X.append(el('p','note',note))}
@@ -71,7 +72,7 @@ function draw(){
  var T=on.filter(function(o){return o.k!=='好賣家'}).sort(by),lock=function(l){return l.some(function(o){return o.l&&o.h})?'有鎖頭的是社群成員專屬，第一次用 LINE 登入確認，之後直接進去。':''};
  sec('正在開團',T,lock(T));var H=on.filter(function(o){return o.k==='好賣家'});sec('好賣家',H,lock(H));
  var N=L.filter(function(o){return st(o)>now}).sort(function(a,b){return st(a)-st(b)}).slice(0,10);
- if(N.length){X.append(el('h2',0,'即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');var m=el('span');m.append(el('b',0,o.n));if(o.d)m.append(el('small',0,o.d));l.append(m,el('time',0,o.s===o.e?md(o.s)+' 一天':md(o.s)+(o.a?' '+o.a:'')+' 起'));u.append(l)});X.append(u)}
+ if(N.length){X.append(el('h2',0,'即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');var m=el('span');m.append(el('b',0,o.n));if(o.d)m.append(el('small',0,o.d.split('\n')[0]));l.append(m,el('time',0,o.s===o.e?md(o.s)+' 一天':md(o.s)+(o.a?' '+o.a:'')+' 起'));u.append(l)});X.append(u)}
  if(!T.length&&!H.length&&!N.length)X.append(el('p','note','目前沒有開團，之後再來看看。'))}
 try{D=JSON.parse(localStorage.getItem('buy_g')||'null')}catch(e){}
 draw();
