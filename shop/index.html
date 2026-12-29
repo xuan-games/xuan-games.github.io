@@ -66,7 +66,7 @@ var S={g:function(k){try{return localStorage.getItem('shop_'+k)||''}catch(e){ret
 var q=new URLSearchParams(location.search),code=q.get('code'),st=q.get('state')||'',to=(q.get('to')||(code||q.get('error')?st.split('.')[1]:'')||'all').replace(/[^a-z0-9]/gi,'')||'all',tok=S.g('t'),nick='',last=null,tm;
 function show(id){clearTimeout(tm);document.body.className='on';['login','nick','no','bad'].forEach(function(x){$(x).className=x===id?'v':''});scrollTo(0,0)}
 function wait(ms){clearTimeout(tm);tm=setTimeout(function(){if(document.body.className!=='on')document.body.className='wait'},ms)}
-function jump(u){if(String(u).indexOf(HOST)!==0)return show('bad');location.replace(u)}
+function jump(u){if(String(u).indexOf(HOST)!==0)return show('bad');wait(1500);location.replace(u)}
 function api(o){o.to=to;o.t=tok;return fetch(API,{method:'POST',body:JSON.stringify(o),referrerPolicy:'no-referrer'}).then(function(r){return r.json()})}
 function got(r){
  if(r.err)return show('bad');
