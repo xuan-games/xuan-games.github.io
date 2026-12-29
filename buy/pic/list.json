@@ -5,5 +5,36 @@
    "all-1.webp",
    "all-2.webp"
   ]
+ },
+ "bellebaby": {
+  "p": "bellebaby.webp",
+  "w": [
+   "bellebaby-1.webp",
+   "bellebaby-2.webp"
+  ]
+ },
+ "toby": {
+  "p": "toby.webp",
+  "w": [
+   "toby-1.webp",
+   "toby-2.webp",
+   "toby-3.webp"
+  ]
+ },
+ "chengjia": {
+  "p": "chengjia.webp",
+  "w": [
+   "chengjia-1.webp",
+   "chengjia-2.webp",
+   "chengjia-3.webp"
+  ]
+ },
+ "quanji": {
+  "p": "quanji.webp",
+  "w": [
+   "quanji-1.webp",
+   "quanji-2.webp",
+   "quanji-3.webp"
+  ]
  }
 }

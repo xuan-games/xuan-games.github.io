@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../art/scene.css">
-<meta name="theme-color" content="#141a42">
+<meta name="theme-color" content="#2c4c58">
 <meta property="og:image" content="https://xuan-games.github.io/art/cover.jpg">
 <style>
 :root{color-scheme:dark;--ink:#fdf3e1;--mute:#bfc0e2;--amber:#ffc46b;--deep:#141a42}
@@ -67,7 +67,7 @@ h2::after{display:none}h2 .la{flex:none;width:24px;height:30px;margin-top:-6px}
 .pic{width:100%;margin:0 0 14px;border-radius:4px;box-shadow:0 0 0 4px #25121f,0 0 0 6px #7d4b47,0 0 30px 4px #ffb45c80}
 .ph{padding-top:26px}.ph .bt{margin-top:14px}
 .fp{display:grid;perspective:1400px}.fp>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.7,.3,1)}.fp .bk2,.fp.on>.ph{transform:rotateY(180deg)}.fp.on>.bk2{transform:rotateY(360deg)}
-.fp>.ph{grid-template-rows:auto;align-content:start}.ph>span:not(.tm,.bt,.pt,.ws){grid-column:1/-1}.ph .bt{align-self:end}.ph{align-content:space-between!important}
+.fp>.ph{grid-template-rows:auto;align-content:start}.ph>span:not(.tm,.bt,.pt,.ws,.ch){grid-column:1/-1}.ph .bt{align-self:end}.ph{align-content:space-between!important}
 .red,.pt .red,.d .red{color:#b3130c;font-weight:900;background:#fff1d2;border-radius:4px;padding:1px 6px;margin:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:normal}.pt b .red{margin:0}
 .cp{grid-column:1/-1;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:16px;padding:8px 8px 8px 14px;border:2px dashed #b3130c;border-radius:8px;background:#fff1d2;color:#46200b;font:inherit;cursor:pointer}.cp .red{flex:1;text-align:left;font-size:22px;letter-spacing:.04em;padding:0;overflow-wrap:anywhere}.cp .cy{flex:none;background:#b3130c;color:#fff;font-weight:700;border-radius:99px;padding:6px 14px}
 .bt.one{grid-template-columns:1fr}.one .see{color:#46200b;background:linear-gradient(#ffdc97,#ffb655);box-shadow:0 2px 14px #ff9d4a59}.pic.no{display:grid;place-items:center;aspect-ratio:16/8;background:radial-gradient(circle at 50% 45%,#ffc46b66,#3b2230 62%)}.pic.no .i{width:96px;height:92px;font-size:44px}
@@ -91,12 +91,50 @@ html:not(.inn){overflow:hidden}html:not(.inn) body{height:100dvh;overflow:hidden
 .sk{background:#3b2230b3;border-radius:10px}.note{color:#d6d5f0}
 .ft{margin-top:48px}
 dialog{background:#2c1826}.dp{cursor:zoom-out}.x{background:#1c0f1ce6}
-@media(prefers-reduced-motion:reduce){*,.fp>*{transition:none!important}.la,.door a{animation:none}.sc{transition:none!important}}
+/* 夢幻水彩配色：霧青、珍珠白、淡紫、蜂蜜金（取自 art/scene.webp） */
+:root{--deep:#2c4c58;--pearl:#fbf8f3;--ink2:#3c3442;--mute2:#6a5d6c;--rose:#a83a2c;--lav:#cfc6e6}
+body{background:var(--deep)}
+.bk{background:linear-gradient(#2c4c58cc,#3a5f6bb0 45%,#2c4c58d9),url(../art/scene.webp) 3% 62%/auto 215vh,#2c4c58}
+.c,ul{color:var(--ink2);border:1px solid #8c7466;border-radius:14px;background:radial-gradient(120% 60% at 0 0,#dff0ef 0,#dff0ef00 60%),radial-gradient(110% 60% at 100% 100%,#e6def5 0,#e6def500 62%),var(--pearl);box-shadow:0 12px 30px #17303a80,0 0 26px #ffdf9f40,inset 0 0 0 4px #b39a88,inset 0 0 0 5px #fff}
+a.c:hover{border-color:#8c7466;box-shadow:0 14px 34px #17303a80,0 0 40px #ffdf9f99,inset 0 0 0 4px #b39a88,inset 0 0 0 5px #fff}
+.c h3{color:var(--ink2)}.d,.pt,.cd,li small,.c .cd{color:var(--mute2)}.pt b{color:var(--ink2)}.pt{border-color:#b39a8866}li{border-color:#b39a8855}
+.tm{background:#e4eeee;color:var(--ink2);border-radius:10px}.dt b,.d b,time{color:#96490f}.cd b{color:#2f5a67}.hot{background:#fbe1d9;box-shadow:inset 0 0 0 1px #d98d7c}.hot .cd,.hot .cd b,.hot .dt b{color:#9d2a1c}
+.red,.pt .red,.d .red{color:#c01c12;background:linear-gradient(transparent 58%,#ffe08a 58%);border-radius:0;padding:0 1px}
+.cp{background:#fff3d2;border-color:#c01c12;color:var(--ink2)}.cp .red{color:#c01c12;background:none}.cp .cy{background:#b3261c}
+.pic{background:#fff;box-shadow:0 0 0 4px #8c7466,0 0 0 6px #e9dccb,0 0 26px 2px #ffd78a99}.pic.no{background:radial-gradient(circle at 50% 45%,#ffe9b8,#dcebea 66%)}
+.wz{box-shadow:0 0 0 3px #8c7466,0 0 0 4px #e9dccb}
+.go,.one .see,.door a{color:#4a2a12;background:linear-gradient(#ffe9b4,#f6c169)}.see,.go.k{color:#2f5a67;background:#fff;box-shadow:inset 0 0 0 1.5px #6e97a0}.bk2 .go.k{color:#4a2a12;background:linear-gradient(#ffe9b4,#f6c169);box-shadow:0 2px 12px #e9b25a66}.go.n{color:var(--mute2);background:none}
+.i{color:#fff8e6}
+h2{color:#fffaf0;text-shadow:0 1px 10px #17303a,0 0 22px #ffd78a80}.note,.ft a{color:#fff6e2;text-shadow:0 1px 6px #17303a}
+.ch{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ch>span{padding:5px 12px;border-radius:99px;font-size:15px;font-weight:600;color:var(--ink2);background:#fff;box-shadow:inset 0 0 0 1.5px var(--lav)}
+.sk{background:#fbf8f3b3}dialog{background:var(--pearl)}dialog::backdrop{background:#17303acc}
+.sc .bg,.sc .tr{user-select:none}
+.ttl{position:absolute;left:0;right:0;top:7.2%;z-index:2;text-align:center;font-family:"Noto Serif TC","Songti TC",serif;color:#fffdf6;text-shadow:0 0 .12em #21424ecc,0 .03em .35em #21424ecc,0 0 1em #2b4f5b}
+.ttl b{display:block;font-weight:600;letter-spacing:.32em;text-indent:.32em;font-size:calc(var(--tw)*.036);color:#ffe9b8}.ttl span{display:block;font-weight:900;letter-spacing:.02em;font-size:calc(var(--tw)*.107);line-height:1.3}
+.sc{--tw:min(100vw,720px)}
+@media(min-width:1000px){.sc{--tw:var(--sw)}}
+@media(max-width:999px){.sc{--tw:var(--w)}.bk{background:linear-gradient(#34596a,#5f8c96 40%,#a9bccb 78%,#8ea9ba)}.veil{background:linear-gradient(#2c4c58b8,#2a4551e6)}.door p,.out{background:#2c4c58d9;color:#fffaf0}.door a{border-color:#8c7466}}
+/* 小店夥伴：首頁站在月台；清單裡站在最下面的雪堆，不蓋住卡片 */
+.pal{position:fixed;z-index:4;left:14px;bottom:calc(max(34px,env(safe-area-inset-bottom) + 22px) + 92px);display:flex;align-items:flex-end;gap:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .4s;transform-origin:20% 100%}
+.pal.off{transform:translateY(30px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .4s,opacity .4s,visibility 0s .4s}
+.pal button{flex:none;padding:0;border:0;background:none;cursor:pointer}.pal img{display:block;height:min(24vh,190px);width:auto;filter:drop-shadow(0 6px 8px #17303a80) drop-shadow(0 0 10px #ffe3a880)}
+.pal .wv{animation:wv .7s ease-in-out 2}@keyframes wv{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg) translateY(-5px)}70%{transform:rotate(5deg) translateY(-2px)}}.pal button img{transform-origin:50% 100%}
+.say{position:relative;align-self:flex-start;max-width:min(56vw,250px);margin:0 0 0 4px;padding:10px 14px;border-radius:16px 16px 16px 4px;color:var(--ink2);background:#fffdf8f2;box-shadow:0 4px 16px #17303a66,inset 0 0 0 1.5px #cfc6e6;font-size:15.5px;line-height:1.5}
+.say b{display:block;font-size:13.5px;color:#2f6674;font-weight:700}
+@media(max-width:999px){
+main{padding-bottom:150px}
+.ledge{position:fixed;z-index:3;left:-10px;right:-10px;bottom:0;height:calc(78px + env(safe-area-inset-bottom));background:linear-gradient(#f4f3fd,#c9d5e6);border-radius:46% 54% 0 0/22px 18px 0 0;box-shadow:0 -6px 20px #17303a66;transform:translateY(110%);transition:transform .5s}
+.inn .ledge.up{transform:none}
+.inn .pal{left:8px;right:10px;bottom:env(safe-area-inset-bottom);height:74px;align-items:center}
+.inn .pal button{width:78px;height:88px;align-self:flex-end;overflow:hidden}.inn .pal img{height:auto;width:78px;filter:none}.inn .say{align-self:center;max-width:none;flex:1;padding:7px 12px;font-size:14.5px;line-height:1.4}
+}
+@media(min-width:1000px){.pal{left:calc(var(--sw)*.05);bottom:3vh}.pal img{height:calc(var(--sh)*.3)}.say{max-width:calc(var(--sw)*.42);margin-bottom:0}.ledge{display:none}}
+@media(prefers-reduced-motion:reduce){.pal .wv{animation:none}*,.fp>*{transition:none!important}.la,.door a{animation:none}.sc{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="bk" aria-hidden="true"></div><canvas class="fl" aria-hidden="true"></canvas>
-<div class="sc" aria-hidden="true"><img class="bg" src="../art/scene.webp" alt="" width="800" height="1000"><img class="tr" src="../art/train.webp" alt="" width="270" height="330"></div>
+<div class="sc" aria-hidden="true"><img class="bg" src="../art/scene.webp" alt="" width="800" height="1000"><img class="tr" src="../art/train.webp" alt="" width="270" height="330"><div class="ttl"><b>揪團大作戰</b><span>現在開什麼團</span></div></div>
 <div class="veil" aria-hidden="true"></div>
 <div class="door"><p id="cnt" role="status"></p><a href="#shop">進店看開團</a></div>
 <main>
@@ -106,6 +144,8 @@ dialog{background:#2c1826}.dp{cursor:zoom-out}.x{background:#1c0f1ce6}
 <div id="x"><h2><span class="la"></span>正在開團<span class="la"></span></h2><div class="g"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
 <p class="ft"><a href="https://line.me/ti/g2/OM1XPy_mcTFdxl2lrcVuv8QmyvVraOWcujFzJw">加入揪團大作戰 LINE 社群</a></p>
 </main>
+<div class="ledge" aria-hidden="true"></div>
+<div class="pal off"><button type="button"><img alt=""></button><div class="say"></div></div>
 <dialog id="dg" aria-label="宣傳圖"></dialog>
 <script>
 // 進店／回到雪夜：用網址 # 記住，手機返回鍵也能退回雪夜畫面
@@ -138,7 +178,7 @@ function card(o){var a=el('div','fp'+(o.k==='好賣家'?' big':'')),A=el('div','
  function flip(v,go){a.classList.toggle('on',v);A.inert=v;B.inert=!v;FL[o.c]=v;if(go)(v?B:A).querySelector('.see').focus({preventScroll:true})}
  function t(v){return function(){flip(v,1)}}
  pc=btn('pic','',t(true));if(f0){var i=img(f0,'');i.onerror=function(){delete P[o.c];a.replaceWith(card(o))};pc.append(i)}else{pc.className+=' no';pc.append(el('span','i',Array.from(o.n)[0]))}pc.setAttribute('aria-label','翻面看「'+o.n+'」介紹');
- m.append(el('h3',0,o.n));if(d[0])m.append(rich(el('span','d'),d[0]));A.append(pc,m);if(w)A.append(w);
+ m.append(el('h3',0,o.n));if(d[0])m.append(rich(el('span','d'),d[0]));A.append(pc,m);if(o.k==='好賣家'&&d.length>1){var ch=el('span','ch');d.slice(1).forEach(function(x){ch.append(rich(el('span'),x.split('｜')[0]))});A.append(ch)}if(w)A.append(w);
  r.className+=' one';r.append(btn('see','點我看介紹'+(go?o.l?'・進去':'・下單':''),t(true)));A.append(r);
  m2.append(el('h3',0,o.n));if(d[0])m2.append(rich(el('span','d'),d[0]));B.append(m2);if(d.length>1)B.append(pts(d.slice(1)));
  (p.w||[]).forEach(function(f,n){var l=o.n+' 宣傳圖 '+(n+1),z=btn('wz','',function(){open(o,f,l)});z.setAttribute('aria-label','放大'+l);z.append(img(f,''));q.append(z)});
@@ -159,6 +199,25 @@ X.textContent='';
  var N=L.filter(function(o){return st(o)>now}).sort(function(a,b){return st(a)-st(b)}).slice(0,10);
  if(N.length){X.append(head('即將開團'));var u=el('ul');N.forEach(function(o){var l=el('li');var m=el('span');m.append(el('b',0,o.n));if(o.d)m.append(rich(el('small'),o.d.split('\n')[0]));if(pic(o))l.append(img(pic(o),''));l.append(m,el('time',0,md(o.s)+(o.a?' '+o.a:'')+(o.s===o.e?' 一天':'～'+md(o.e).replace(/（.*/,''))));u.append(l)});X.append(u)}
  if(!T.length&&!H.length&&!N.length)X.append(el('p','note','目前沒有開團，之後再來看看。'))}
+// 小店夥伴：每隔一段時間隨機換一位，說歡迎詞、暖心話或提醒快收單。要改間隔、台詞改這裡就好
+var EVERY=20000,PAL=[
+ ['pal1','店長姊姊',['歡迎光臨，外面冷，進來慢慢逛。','今天想先看吃的，還是玩的？']],
+ ['pal2','列車長',['列車進站囉，好康也到站了！','別急，下一站還是好東西。']],
+ ['pal3','小紅帽',['我幫媽媽來看看有什麼好吃的！','這個禮物盒，猜猜裡面是什麼？']],
+ ['pal4','雪精靈',['嗨……雪下得好漂亮，你也看到了嗎？','我把一點星光，偷偷放進你的口袋了。']]],
+ SOUP=['今天也辛苦了，先喝口熱的再逛。','不用樣樣滿分，有你在就很好。','孩子慢慢長大，你也可以慢慢來。','照顧大家的你，也要記得照顧自己。','晚餐簡單吃也沒關係，一起吃就很香。','今天沒做完的，留給明天就好。','孩子睡著以後的時間，是你的。','累了就停一下，雪會等你的。'];
+(function(){
+var B=document.querySelector('.pal'),b=B.querySelector('button'),im=B.querySelector('img'),y=B.querySelector('.say'),L=document.querySelector('.ledge'),who=-1,lastT='',next=0,vis=false;
+function pick(a){var t;do{t=a[Math.floor(Math.random()*a.length)]}while(a.length>1&&t===lastT);return t}
+function soon(){var n=Date.now(),A=(D||[]).filter(function(o){return o.k==='團購'&&o.e&&start(o)<=n&&at(o.e,o.t)>n&&at(o.e,o.t)-n<1728e5}).sort(function(a,b){return at(a.e,a.t)-at(b.e,b.t)});return A.map(function(o){return '「'+o.n+'」'+md(o.e)+' '+(o.t||'23:59')+' 收單，想買的別忘記喔！'})}
+function talk(){var s=soon(),k=Math.random(),a=s.length&&k<.35?s:k<.75?SOUP:PAL[who][2],t=pick(a);lastT=t;y.textContent='';y.append(el('b',0,PAL[who][1]),t);im.classList.remove('wv');void im.offsetWidth;im.classList.add('wv')}
+function swap(){var n;do{n=Math.floor(Math.random()*PAL.length)}while(n===who);who=n;im.src='../art/'+PAL[n][0]+'.webp';b.setAttribute('aria-label',PAL[n][1]+'，點一下換一句話');talk();next=Date.now()+EVERY}
+// 正在看卡片背面、放大圖時先不出來
+function busy(){return G.open||[].some.call(document.querySelectorAll('.fp.on'),function(f){var r=f.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-60})}
+function show(v){if(v===vis)return;vis=v;B.classList.toggle('off',!v);L.classList.toggle('up',v)}
+b.onclick=function(){talk();next=Date.now()+EVERY};
+setInterval(function(){if(document.hidden)return;if(busy())return show(false);if(!vis){swap();show(true)}else if(Date.now()>next){show(false);next=Infinity}},700);
+})();
 try{D=JSON.parse(localStorage.getItem('buy_g')||'null')}catch(e){}
 draw();
 function load(){return fetch(API,{method:'POST',body:'{"op":"list"}',referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(r){if(!r.g)throw 0;D=r.g;try{localStorage.setItem('buy_g',JSON.stringify(D))}catch(e){}draw()}).catch(function(){if(!D){X.textContent='';var b=el('p','note','清單讀不出來，請重新整理一次。');X.append(b)}})}
