@@ -6,6 +6,6 @@ a.v{position:fixed;inset:0 0 calc(88px + env(safe-area-inset-bottom)) 0;display:
 a.go{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(88vw,420px);text-align:center;background:#ff4f6d;color:#fff;font-weight:900;font-size:21px;padding:15px;border-radius:99px;border:4px solid #fff;text-decoration:none;box-shadow:0 6px 18px #0005;animation:p 1s infinite}
 @keyframes p{50%{transform:translateX(-50%) scale(1.05)}}
 button{position:fixed;right:12px;top:12px;border:0;border-radius:99px;background:#fffd;color:#5a2d0c;font-size:16px;font-weight:700;padding:10px 16px}</style></head>
-<body><a class="v" href="../buy/" aria-label="進入開團網站"><video src="v.mp4" poster="poster.jpg" autoplay muted loop playsinline></video></a>
-<a class="go" href="../buy/">👉 點我進去逛</a><button id="s">🔊 開聲音</button>
-<script>const v=document.querySelector('video'),s=document.getElementById('s');s.onclick=()=>{v.muted=!v.muted;v.play();s.textContent=v.muted?'🔊 開聲音':'🔇 靜音'};v.play().catch(()=>{});</script></body></html>
+<body><a class="v" href="../buy/?go" aria-label="進入開團網站"><video src="v.mp4" poster="poster.jpg" autoplay muted loop playsinline></video></a>
+<a class="go" href="../buy/?go">👉 點我進去逛</a><button id="s">🔊 開聲音</button>
+<script src="intro.js"></script><script>const v=document.querySelector('video'),s=document.getElementById('s'),I=window.INTRO;if(I&&I.v!=='v.mp4'){v.poster=I.p;v.src=I.v}s.onclick=()=>{v.muted=!v.muted;v.play();s.textContent=v.muted?'🔊 開聲音':'🔇 靜音'};v.play().catch(()=>{});</script></body></html>

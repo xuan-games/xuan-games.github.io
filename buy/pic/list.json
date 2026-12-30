@@ -50,6 +50,12 @@
    "fishvilla-n2.webp"
   ]
  },
+ "flash": {
+  "p": "flash.webp",
+  "w": [
+   "flash-1.webp"
+  ]
+ },
  "until": {
   "hm-1.webp": "2027-01-03T22:30:00+08:00",
   "hm-2.webp": "2027-01-03T22:30:00+08:00",
