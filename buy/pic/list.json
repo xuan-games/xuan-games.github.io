@@ -56,6 +56,19 @@
    "flash-1.webp"
   ]
  },
+ "paipai": {
+  "p": "paipai.webp",
+  "w": [
+   "paipai-1.webp"
+  ]
+ },
+ "paipai2": {
+  "p": "paipai2.webp",
+  "w": [
+   "paipai2-1.webp",
+   "paipai2-2.webp"
+  ]
+ },
  "until": {
   "hm-1.webp": "2027-01-03T22:30:00+08:00",
   "hm-2.webp": "2027-01-03T22:30:00+08:00",
