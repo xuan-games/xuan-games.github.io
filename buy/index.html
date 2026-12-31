@@ -511,7 +511,7 @@ try{D=JSON.parse(localStorage.getItem('buy_g')||'null')}catch(e){}
 draw();
 function load(){return fetch(API,{method:'POST',body:'{"op":"list"}',referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(r){if(!r.g)throw 0;D=r.g;try{localStorage.setItem('buy_g',JSON.stringify(D))}catch(e){}draw()}).catch(function(){if(!D){X.textContent='';var b=el('p','note','清單讀不出來，請重新整理一次。');X.append(b);TG.append(b.cloneNode(true))}})}
 // list.json 的 from／until：圖到時間才出現、過期自動收起來
-fetch('pic/list.json').then(function(r){return r.json()}).then(function(r){var n=Date.now(),U=r.until||{},F=r.from||{};TP=r.tip||[];DT=r.date||{};delete r.date;delete r.until;delete r.from;delete r.tip;Object.keys(r).forEach(function(k){var q=r[k],f=function(x){return (!U[x]||new Date(U[x])>n)&&(!F[x]||new Date(F[x])<=n)};q.w=(q.w||[]).filter(f);if(q.p&&!f(q.p))q.p=q.w[0]||''});P=r;draw()}).catch(function(){});
+fetch('pic/list.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(r){var n=Date.now(),U=r.until||{},F=r.from||{};TP=r.tip||[];DT=r.date||{};delete r.date;delete r.until;delete r.from;delete r.tip;Object.keys(r).forEach(function(k){var q=r[k],f=function(x){return (!U[x]||new Date(U[x])>n)&&(!F[x]||new Date(F[x])<=n)};q.w=(q.w||[]).filter(f);if(q.p&&!f(q.p))q.p=q.w[0]||''});P=r;draw()}).catch(function(){});
 load();var seen=Date.now();
 setInterval(function(){document.querySelectorAll('.cd b').forEach(function(b){b.textContent=left(+b.dataset.e)})},1000);
 setInterval(function(){var n=Date.now(),due=D&&D.some(function(o){var t=start(o);return t>seen-9e4&&t<=n});if(due||n-seen>6e5){seen=n;load()}else draw()},60000);
