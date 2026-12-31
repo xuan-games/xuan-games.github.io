@@ -197,22 +197,22 @@ main{padding-bottom:150px}
 #intro video{width:100%;height:100%;object-fit:contain;display:block}
 #intro button{position:absolute;border:0;border-radius:99px;font:700 17px/1.2 inherit;font-family:inherit;padding:13px 20px;cursor:pointer;box-shadow:0 4px 16px #0006}
 #intro .sk1{right:14px;top:calc(14px + env(safe-area-inset-top));background:#fff;color:#3a2030}
+#intro .sd[hidden]{display:none}
 #intro .sd{left:14px;top:calc(14px + env(safe-area-inset-top));background:#000a;color:#fff}
 .intro{overflow:hidden}
 </style>
 </head>
 <body>
-<script src="../promo/intro.js?v=2"></script>
+<script src="../promo/intro.js?v=3"></script>
 <script>
-// 好賣家開團期間的前導片：靜音自動播，可略過，播完自動進網站；同一次瀏覽只播一次（網址加 ?go 不播、?intro 強制播）
-// OFF：首頁先不播的影片（1/1 起好賣家換成三羊開泰）。要放回來就清空成 []
-(function(){var OFF=['v.mp4'],A=(window.INTROS||[]).filter(function(x){return OFF.indexOf(x.v)<0}),q=location.search,K='intro_'+A.map(function(x){return x.s||x.v}).join();if(!A.length||/[?&]go\b/.test(q))return;
+// 開團期間的前導片：靜音自動播，可略過，播完自動進網站；同一次瀏覽只播一次（網址加 ?go 不播、?intro 強制播）
+(function(){var A=window.INTROS||[],q=location.search,K='intro_'+A.map(function(x){return x.s||x.v}).join();if(!A.length||/[?&]go\b/.test(q))return;
 try{if(!/[?&]intro\b/.test(q)&&sessionStorage.getItem(K))return;sessionStorage.setItem(K,1)}catch(e){}
 var R=document.documentElement,d=document.createElement('div');d.id='intro';d.setAttribute('role','dialog');d.setAttribute('aria-label','開團前導片');
 d.innerHTML='<video muted autoplay playsinline preload="auto"></video><button type="button" class="sd">🔇 開聲音</button><button type="button" class="sk1"></button>';
 var v=d.querySelector('video'),b=d.querySelector('.sd'),k=d.querySelector('.sk1'),out=0,i=-1,t0=0;v.muted=true;
 // 一支接一支：略過或播完就換下一支，最後一支才進網站
-function go(){if(out)return;if(++i>=A.length)return bye();t0=Date.now();v.poster='../promo/'+A[i].p;v.src='../promo/'+(A[i].s||A[i].v);k.textContent=i<A.length-1?'略過，看下一支 ›':'略過，進網站 ›';v.play().catch(function(){})}
+function go(){if(out)return;if(++i>=A.length)return bye();t0=Date.now();b.hidden=!!A[i].q;v.poster='../promo/'+A[i].p;v.src='../promo/'+(A[i].s||A[i].v);k.textContent=i<A.length-1?'略過，看下一支 ›':'略過，進網站 ›';v.play().catch(function(){})}
 function bye(){out=1;v.pause();d.classList.add('bye');R.classList.remove('intro');setTimeout(function(){v.onerror=null;v.removeAttribute('src');v.load();d.remove()},380)}
 k.onclick=function(){if(Date.now()-t0>400)go()};v.onended=go;v.onerror=go;v.onclick=function(){if(v.paused)v.play().catch(function(){})};
 b.onclick=function(){v.muted=!v.muted;v.play().catch(function(){});b.textContent=v.muted?'🔇 開聲音':'🔊 關聲音'};
