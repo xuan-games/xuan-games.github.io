@@ -186,6 +186,8 @@ main{padding-bottom:150px}
 @keyframes puff{50%{transform:translateY(-4px)}}.tip.wide{padding:9px 14px 10px;text-wrap:balance;white-space:normal}.tip.row{margin:0 6px;padding:7px 14px 8px}.tip.row::before{left:auto;right:11%;top:-9px;transform:rotate(90deg)}
 .tags.more{grid-template-columns:repeat(4,1fr);left:max(8px,calc(50vw - 240px));right:max(8px,calc(50vw - 240px))}
 .more .tg{padding:15px 8px 10px;background-size:calc(100% - 11px) calc(100% - 20px)}.more .tg::before{border-image-width:18px 12px 10px 12px}.more .tg::after{left:9px;right:9px}.more .tg b{font-size:clamp(12.5px,3.6vw,15px);letter-spacing:-.02em}.more .tg .hr{font-size:clamp(12px,3.45vw,14.5px);letter-spacing:-.02em}.more .tg.hot2 .hr{margin:2px 0 0;border-radius:6px}.more .tg .lk{margin-left:.1em}.more .tip{font-size:12px;padding:10px 1px 11px;letter-spacing:-.02em}.more .tip.wide{font-size:13px;padding:8px 14px 9px}.more .tip b{font-size:13px}
+.fp h3.lg{font-size:min(4.75vw,20px);letter-spacing:-.02em}.fp h3.lg .lk{margin-left:.1em}
+.tg b.sm{letter-spacing:-.05em;margin-left:-5px;margin-right:-5px;text-overflow:clip}.more .tg b.sm{font-size:clamp(11.5px,3.35vw,14px)}.tg b.sm .lk{margin-left:.08em}
 .r3 .tg{padding:12px 8px 8px}.r3 .tg .ti{height:clamp(24px,4.2dvh,48px)}.r3 .tg b{margin-top:1px;line-height:1.25}.r3 .tg .hr{line-height:1.3}.r3 .tg.hot2 .hr{margin-top:0}.r3 .tg .i{width:28px;height:26px;font-size:14px}
 .tags{gap:24px 8px}.tags.more{gap:24px 4px}.tags.r3{gap:19px 4px}.tags.two::after{top:calc(50% - 9px)}
 .nx:not([hidden]),.door a{border:0;border-radius:6px;color:#fff3dc;background:linear-gradient(#2e1a0f8c,#2e1a0f8c),url(../art/plank.webp) center/100% 100%;text-shadow:0 1px 3px #1c0e06}.nx:not([hidden]){border-radius:8px 8px 0 0;box-shadow:0 -4px 18px #17303a80}.door{z-index:5}.nx b,.nx i{color:#ffe3a3}
@@ -265,9 +267,9 @@ function card(o,solo){var a=el('div','fp'+(o.k==='好賣家'?' big':'')),A=el('d
  function flip(v,go){a.classList.toggle('on',v);A.inert=v;B.inert=!v;if(!solo)FL[o.c]=v;if(go)(v?B:A).querySelector('.see').focus({preventScroll:true})}
  function t(v){return function(){flip(v,1)}}
  pc=btn('pic','',t(true));if(f0){var i=img(f0,'');i.onerror=function(){delete P[o.c];a.replaceWith(card(o,solo))};pc.append(i)}else{pc.className+=' no';pc.append(el('span','i',Array.from(o.n)[0]))}pc.setAttribute('aria-label','翻面看「'+o.n+'」介紹');
- m.append(nm(el('h3'),o));if(d[0])m.append(rich(el('span','d'),d[0]));A.append(pc,m);if(o.k==='好賣家'&&d.length>1){var ch=el('span','ch');d.slice(1).forEach(function(x){ch.append(rich(el('span'),x.split('｜')[0]))});A.append(ch)}if(w)A.append(w);
+ m.append(nm(el('h3',(o.f||o.n).length>10?'lg':''),{n:o.f||o.n,l:o.l,x:o.x}));if(d[0])m.append(rich(el('span','d'),d[0]));A.append(pc,m);if(o.k==='好賣家'&&d.length>1){var ch=el('span','ch');d.slice(1).forEach(function(x){ch.append(rich(el('span'),x.split('｜')[0]))});A.append(ch)}if(w)A.append(w);
  r.className+=' one';r.append(btn('see','點我看介紹'+(go?o.l?'・進去':'・下單':''),t(true)));A.append(r);
- m2.append(nm(el('h3'),o));if(d[0])m2.append(rich(el('span','d'),d[0]));B.append(m2);if(d.length>1)B.append(pts(d.slice(1)));
+ m2.append(nm(el('h3',(o.f||o.n).length>10?'lg':''),{n:o.f||o.n,l:o.l,x:o.x}));if(d[0])m2.append(rich(el('span','d'),d[0]));B.append(m2);if(d.length>1)B.append(pts(d.slice(1)));
  (p.w||[]).forEach(function(f,n){var l=o.n+' 宣傳圖 '+(n+1),z=btn('wz','',function(){open(o,f,l)});z.setAttribute('aria-label','放大'+l);z.append(img(f,''));q.append(z)});
  if(q.firstChild)B.append(q);if(cd)B.append(copy(cd));r2.append(btn('see','翻回正面',t(false)),act(o));B.append(r2);
  a.append(A,B);flip(!solo&&!!FL[o.c]);a.flip=flip;return a}
@@ -291,7 +293,7 @@ C.onclick=function(e){if(!e.target.closest('.c,.x'))shut()};
 C.addEventListener('cancel',function(e){if(e.cancelable){e.preventDefault();shut()}});
 // 全部吊牌排在同一頁，不左右滑：6 團以內一排三個，7 團以上一排四個，9 團以上再縮小成三排
 var DT={},TP=[],OW=[];
-function hang(L){var tip;TG.textContent='';L.forEach(function(o){var f=pic(o),t=btn('tg','',function(){big(o,t)}),i=el('span','ti'),h=el('span','hr',hrs(o));t.dataset.c=o.c;if(f)i.append(img(f,''));else i.append(el('span','i',Array.from(o.n)[0]));t.append(i,nm(el('b'),{n:o.k==='好賣家'?'好賣家':o.n,l:o.l,x:o.x}),h);if(o.e&&at(o.e,o.t)-Date.now()<864e5)t.className+=' hot2';TG.append(t);
+function hang(L){var tip;TG.textContent='';L.forEach(function(o){var f=pic(o),t=btn('tg','',function(){big(o,t)}),i=el('span','ti'),h=el('span','hr',hrs(o));t.dataset.c=o.c;if(f)i.append(img(f,''));else i.append(el('span','i',Array.from(o.n)[0]));t.append(i,nm(el('b',(o.l||o.x)&&o.k!=='好賣家'&&o.n.length>4?'sm':''),{n:o.k==='好賣家'?'好賣家':o.n,l:o.l,x:o.x}),h);if(o.e&&at(o.e,o.t)-Date.now()<864e5)t.className+=' hot2';TG.append(t);
  // 吊牌旁的小訊息：寫在 list.json 的 tip，時間到自動換、自動收
  TP.filter(function(x){return x.c===o.c&&(!x.from||new Date(x.from)<=Date.now())&&(!x.until||new Date(x.until)>Date.now())}).slice(0,1).forEach(function(x){var q=el('p','tip');q.append(el('b',0,x.b),x.t);tip=q})});
  var n=L.length,cs=n>6?4:3,rest=(cs-n%cs)%cs;if(tip&&n<12){tip.style.gridColumn='span '+(rest||cs);if(rest!==1)tip.className+=' wide';if(!rest)tip.className+=' row';TG.append(tip);}
@@ -307,7 +309,8 @@ function start(o){return o.s&&!o.p?new Date(o.s+'T'+(o.a||'00:00')+':00+08:00').
 // 檔期：試算表收單日空白的（好賣家）用 list.json 的 date，收單後自動換下一檔，全部結束就收起來
 function term(o){var q=DT[o.c];if(!q||o.e)return o;return Object.assign({},o,q.filter(function(x){return at(x.e,x.t)>Date.now()})[0]||q[q.length-1])}
 function draw(){
- if(!D)return;D.forEach(function(o){o.x=OW.indexOf(o.c)>=0});var now=Date.now(),L=D.map(term).filter(function(o){return o.k!=='隱藏'&&(!o.e||at(o.e,o.t)>now)}),st=start;
+ if(!D)return;// 名稱寫「短名｜全名」：吊牌只放短名，點開才寫全名
+ D.forEach(function(o){o.x=OW.indexOf(o.c)>=0;if(!o.f){o.f=o.n;o.n=o.n.split('｜')[0]}});var now=Date.now(),L=D.map(term).filter(function(o){return o.k!=='隱藏'&&(!o.e||at(o.e,o.t)>now)}),st=start;
  var on=L.filter(function(o){return st(o)<=now}),by=function(a,b){return (at(a.e,a.t)||9e15)-(at(b.e,b.t)||9e15)};
 X.textContent='';
  var T=on.filter(function(o){return o.k!=='好賣家'}).sort(by),lock=function(l){return l.some(function(o){return o.l&&o.h})?'有鎖頭的是社群成員專屬，第一次用 LINE 登入確認，之後直接進去。':''};
