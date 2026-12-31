@@ -289,23 +289,24 @@ function shut(){if(!C.open||C.dataset.z)return;var t=[].find.call(TG.children,fu
 C.onclick=function(e){if(!e.target.closest('.c,.x'))shut()};
 C.addEventListener('cancel',function(e){if(e.cancelable){e.preventDefault();shut()}});
 // 全部吊牌排在同一頁，不左右滑：6 團以內一排三個，7 團以上一排四個，9 團以上再縮小成三排
-var DT={},TP=[];
-function hang(L){var tip;TG.textContent='';L.forEach(function(o){var f=pic(o),t=btn('tg','',function(){big(o,t)}),i=el('span','ti'),h=el('span','hr',hrs(o));t.dataset.c=o.c;if(f)i.append(img(f,''));else i.append(el('span','i',Array.from(o.n)[0]));t.append(i,nm(el('b'),{n:o.k==='好賣家'?'好賣家':o.n,l:o.l}),h);if(o.e&&at(o.e,o.t)-Date.now()<864e5)t.className+=' hot2';TG.append(t);
+var DT={},TP=[],OW=[];
+function hang(L){var tip;TG.textContent='';L.forEach(function(o){var f=pic(o),t=btn('tg','',function(){big(o,t)}),i=el('span','ti'),h=el('span','hr',hrs(o));t.dataset.c=o.c;if(f)i.append(img(f,''));else i.append(el('span','i',Array.from(o.n)[0]));t.append(i,nm(el('b'),{n:o.k==='好賣家'?'好賣家':o.n,l:o.l,x:o.x}),h);if(o.e&&at(o.e,o.t)-Date.now()<864e5)t.className+=' hot2';TG.append(t);
  // 吊牌旁的小訊息：寫在 list.json 的 tip，時間到自動換、自動收
  TP.filter(function(x){return x.c===o.c&&(!x.from||new Date(x.from)<=Date.now())&&(!x.until||new Date(x.until)>Date.now())}).slice(0,1).forEach(function(x){var q=el('p','tip');q.append(el('b',0,x.b),x.t);tip=q})});
  var n=L.length,cs=n>6?4:3,rest=(cs-n%cs)%cs;if(tip&&n<12){tip.style.gridColumn='span '+(rest||cs);if(rest!==1)tip.className+=' wide';if(!rest)tip.className+=' row';TG.append(tip);}
  if(!L.length)TG.append(el('p','note','目前沒有開團，之後再來看看。'));
  TG.classList.toggle('two',n>3);TG.classList.toggle('more',n>6);TG.classList.toggle('r3',n>8||!!tip&&n===8)}
-function nm(e,o){e.append(o.n);if(o.l){e.insertAdjacentHTML('beforeend',LK.replace('aria-hidden="true"','class="lk" role="img" aria-label="社群成員專屬"'))}return e}
+// o.x：網站自己有 LINE 登入，掛小鎖但直接連過去（list.json 的 own）
+function nm(e,o){e.append(o.n);if(o.l||o.x){e.insertAdjacentHTML('beforeend',LK.replace('aria-hidden="true"','class="lk" role="img" aria-label="社群成員專屬"'))}return e}
 var LK='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6" width="10" height="7.5" rx="1.8" fill="currentColor"/></svg>';
-function tag(o,go){var g=el('span','go'+(go?(o.l?' k':''):' n'),go?(o.l?'進去':'去下單'):'連結準備中');if(go&&o.l)g.insertAdjacentHTML('afterbegin',LK);return g}
+function tag(o,go){var g=el('span','go'+(go?(o.l||o.x?' k':''):' n'),go?(o.l||o.x?'進去':'去下單'):'連結準備中');if(go&&(o.l||o.x))g.insertAdjacentHTML('afterbegin',LK);return g}
 function head(t){var h=el('h2');h.append(el('span','la'),t,el('span','la'));return h}
 function sec(t,L,note){if(!L.length)return;X.append(head(t));var g=el('div','g');L.forEach(function(o){g.append(card(o))});X.append(g);if(note)X.append(el('p','note',note))}
 function start(o){return o.s&&!o.p?new Date(o.s+'T'+(o.a||'00:00')+':00+08:00').getTime():0}
 // 檔期：試算表收單日空白的（好賣家）用 list.json 的 date，收單後自動換下一檔，全部結束就收起來
 function term(o){var q=DT[o.c];if(!q||o.e)return o;return Object.assign({},o,q.filter(function(x){return at(x.e,x.t)>Date.now()})[0]||q[q.length-1])}
 function draw(){
- if(!D)return;var now=Date.now(),L=D.map(term).filter(function(o){return o.k!=='隱藏'&&(!o.e||at(o.e,o.t)>now)}),st=start;
+ if(!D)return;D.forEach(function(o){o.x=OW.indexOf(o.c)>=0});var now=Date.now(),L=D.map(term).filter(function(o){return o.k!=='隱藏'&&(!o.e||at(o.e,o.t)>now)}),st=start;
  var on=L.filter(function(o){return st(o)<=now}),by=function(a,b){return (at(a.e,a.t)||9e15)-(at(b.e,b.t)||9e15)};
 X.textContent='';
  var T=on.filter(function(o){return o.k!=='好賣家'}).sort(by),lock=function(l){return l.some(function(o){return o.l&&o.h})?'有鎖頭的是社群成員專屬，第一次用 LINE 登入確認，之後直接進去。':''};
@@ -511,7 +512,7 @@ try{D=JSON.parse(localStorage.getItem('buy_g')||'null')}catch(e){}
 draw();
 function load(){return fetch(API,{method:'POST',body:'{"op":"list"}',referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(r){if(!r.g)throw 0;D=r.g;try{localStorage.setItem('buy_g',JSON.stringify(D))}catch(e){}draw()}).catch(function(){if(!D){X.textContent='';var b=el('p','note','清單讀不出來，請重新整理一次。');X.append(b);TG.append(b.cloneNode(true))}})}
 // list.json 的 from／until：圖到時間才出現、過期自動收起來
-fetch('pic/list.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(r){var n=Date.now(),U=r.until||{},F=r.from||{};TP=r.tip||[];DT=r.date||{};delete r.date;delete r.until;delete r.from;delete r.tip;Object.keys(r).forEach(function(k){var q=r[k],f=function(x){return (!U[x]||new Date(U[x])>n)&&(!F[x]||new Date(F[x])<=n)};q.w=(q.w||[]).filter(f);if(q.p&&!f(q.p))q.p=q.w[0]||''});P=r;draw()}).catch(function(){});
+fetch('pic/list.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(r){var n=Date.now(),U=r.until||{},F=r.from||{};TP=r.tip||[];OW=r.own||[];delete r.own;DT=r.date||{};delete r.date;delete r.until;delete r.from;delete r.tip;Object.keys(r).forEach(function(k){var q=r[k],f=function(x){return (!U[x]||new Date(U[x])>n)&&(!F[x]||new Date(F[x])<=n)};q.w=(q.w||[]).filter(f);if(q.p&&!f(q.p))q.p=q.w[0]||''});P=r;draw()}).catch(function(){});
 load();var seen=Date.now();
 setInterval(function(){document.querySelectorAll('.cd b').forEach(function(b){b.textContent=left(+b.dataset.e)})},1000);
 setInterval(function(){var n=Date.now(),due=D&&D.some(function(o){var t=start(o);return t>seen-9e4&&t<=n});if(due||n-seen>6e5){seen=n;load()}else draw()},60000);
